@@ -177,25 +177,24 @@ export default function ServicesShowcaseClient({
 
   return (
     <>
-      {/* 1. LIGHT ANIMATED HERO */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef7ff] via-[#f9fbff] to-[#f2f0ff] pt-16 pb-24 lg:pt-24 lg:pb-28">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-35"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, #cbd5e1 1px, transparent 0)",
-            backgroundSize: "28px 28px",
-          }}
-        />
+      {/* 1. LIGHT ANIMATED HERO WITH ISOMETRIC 3D TECH BACKGROUND */}
+      <section className="relative overflow-hidden bg-[#eaf4ff] pt-16 pb-24 lg:pt-24 lg:pb-28">
+        {/* Isometric 3D Tech Illustration Background */}
         <motion.div
-          animate={shouldReduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.45, 0.65, 0.45] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[#38bdf8]/20 blur-3xl"
-        />
-        <motion.div
-          animate={shouldReduce ? undefined : { scale: [1, 1.1, 1], opacity: [0.35, 0.55, 0.35] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          className="pointer-events-none absolute -bottom-24 right-0 h-[26rem] w-[26rem] rounded-full bg-[#818cf8]/20 blur-3xl"
-        />
+          initial={shouldReduce ? false : { opacity: 0, scale: 1.03 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: EASE_OUT }}
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        >
+          <img
+            src="/img/services-hero-isometric-bg.jpg"
+            alt=""
+            className="h-full w-full object-cover object-right opacity-95"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#eaf4ff]/95 via-[#eff6ff]/70 to-transparent lg:via-[#eff6ff]/40" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/50 to-transparent" />
+        </motion.div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
@@ -488,10 +487,10 @@ export default function ServicesShowcaseClient({
                         href={`/services/${service.slug}`}
                         onMouseEnter={() => setActiveIndex(idx)}
                         onFocus={() => setActiveIndex(idx)}
-                        className={`group relative w-full text-left rounded-2xl border p-4 transition-all duration-300 flex items-center justify-between gap-3 ${
+                        className={`group relative overflow-hidden w-full text-left rounded-2xl border p-4 transition-all duration-300 flex items-center justify-between gap-3 ${
                           isActive
-                            ? "border-[#06a3da]/55 bg-[#f0f9ff] shadow-md shadow-[#06a3da]/12"
-                            : "border-slate-200/80 bg-white hover:border-[#06a3da]/45 hover:bg-[#f8fcff] hover:shadow-md hover:shadow-[#06a3da]/10"
+                            ? "border-[#06a3da]/55 bg-gradient-to-r from-[#e6f4ff] via-[#f4f9ff] to-[#eeebff] shadow-md shadow-[#06a3da]/12"
+                            : "border-slate-200/80 bg-gradient-to-r from-[#f7fbff] via-white to-[#f6f4ff] hover:border-[#06a3da]/45 hover:from-[#ebf6ff] hover:to-[#efeaff] hover:shadow-md hover:shadow-[#06a3da]/10"
                         }`}
                       >
                         {isActive && (
@@ -560,8 +559,10 @@ export default function ServicesShowcaseClient({
                     animate={{ opacity: 1, y: 0 }}
                     exit={shouldReduce ? undefined : { opacity: 0, y: -10 }}
                     transition={{ duration: 0.35, ease: EASE_OUT }}
-                    className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xl shadow-slate-900/5 space-y-7"
+                    className="relative overflow-hidden rounded-3xl border border-[#bae6fd]/70 bg-gradient-to-br from-[#eef7ff] via-[#ffffff] to-[#efecff] p-5 sm:p-7 shadow-xl shadow-[#06a3da]/10 space-y-7"
                   >
+                    <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#bae6fd]/35 blur-2xl" />
+                    <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#c7d2fe]/35 blur-2xl" />
                     {/* Visual Stage Using Website Image or Video Preview */}
                     <Link
                       href={`/services/${activeService.slug}`}
