@@ -506,22 +506,68 @@ export default function ServicesShowcaseClient({
       {/* 2. INTERACTIVE 4 DISCIPLINES SHOWCASE */}
       <section id="disciplines" className="py-20 lg:py-24 bg-white scroll-mt-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12">
-            <div className="lg:col-span-7 space-y-2.5">
-              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
-                <span className="h-0.5 w-6 bg-[#06a3da]" />
+          <motion.div
+            initial={shouldReduce ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: EASE_OUT }}
+            className="text-center max-w-3xl mx-auto space-y-4 mb-12"
+          >
+            <motion.div
+              initial={shouldReduce ? false : { opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, ease: EASE_OUT }}
+              className="inline-flex items-center gap-2.5"
+            >
+              <motion.span
+                initial={shouldReduce ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+                className="h-0.5 w-8 origin-right rounded-full bg-gradient-to-r from-transparent to-[#06a3da]"
+              />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#06a3da]/25 bg-[#eef9ff] px-4 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#06a3da] shadow-sm shadow-[#06a3da]/10">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#06a3da] animate-pulse" />
                 What We Do
               </span>
-              <h2 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold text-[#091e3e] leading-tight">
-                Four disciplines.{" "}
-                <span className="text-[#06a3da]">One growth engine.</span>
-              </h2>
-            </div>
-            <p className="lg:col-span-5 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Pick a service to explore it — or combine them. Every engagement is measured against
-              real business outcomes, not just deliverables.
-            </p>
-          </RevealSection>
+              <motion.span
+                initial={shouldReduce ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+                className="h-0.5 w-8 origin-left rounded-full bg-gradient-to-l from-transparent to-[#06a3da]"
+              />
+            </motion.div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#091e3e] leading-[1.15] tracking-tight">
+              <motion.span
+                initial={shouldReduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1, ease: EASE_OUT }}
+                className="inline-block mr-2.5"
+              >
+                Four disciplines.
+              </motion.span>
+              <motion.span
+                initial={shouldReduce ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: 0.22, ease: EASE_OUT }}
+                className="relative inline-block bg-gradient-to-r from-[#06a3da] via-[#0284c7] to-[#4f46e5] bg-clip-text text-transparent"
+              >
+                One growth engine.
+                <motion.span
+                  initial={shouldReduce ? false : { scaleX: 0, opacity: 0 }}
+                  whileInView={{ scaleX: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.65, delay: 0.42, ease: EASE_OUT }}
+                  className="absolute left-0 right-0 -bottom-1.5 h-1 origin-left rounded-full bg-gradient-to-r from-[#06a3da] via-[#38bdf8] to-[#6366f1] shadow-[0_4px_14px_rgba(6,163,218,0.4)]"
+                />
+              </motion.span>
+            </h2>
+          </motion.div>
 
           {activeService && activeMeta && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
