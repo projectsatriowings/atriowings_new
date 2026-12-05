@@ -529,9 +529,17 @@ export default function ServiceDetailClient({
       </section>
 
       {/* 4. SERVICE-SPECIFIC PROJECTS GALLERY */}
-      <section className="py-20 bg-white overflow-x-clip">
+      <section
+        className={`${
+          content.slug === "video-ads" ? "py-12" : "py-20"
+        } bg-white overflow-x-clip`}
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-4 ${
+              content.slug === "video-ads" ? "mb-6" : "mb-12"
+            }`}
+          >
             <div className="space-y-2">
               <span className="inline-flex items-center gap-2 rounded-full bg-[#eef9ff] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
                 <Layers className="h-3.5 w-3.5" />
