@@ -24,7 +24,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
           <div className="space-y-4">
             <Link href="/" className="inline-block">
               <img
-                src="/img/atriowings white logo.webp"
+                src="/img/brand-logo-white.png"
                 alt={settings.companyName}
                 className="h-11 w-auto object-contain"
               />

@@ -31,18 +31,18 @@ export default function PublicNavbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-white/85 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
+          ? "bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
           : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
         <Link href="/" className="flex items-center shrink-0" aria-label="Atriowings Technologies Home">
           <img
-            src="/img/logo.webp"
+            src="/img/brand-logo.png"
             alt="Atriowings Technologies"
-            className="h-10 sm:h-11 w-auto object-contain"
+            className="h-11 sm:h-12 w-auto object-contain"
           />
         </Link>
 
