@@ -768,35 +768,64 @@ export default function ServiceDetailClient({
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {visibleToolkitCategories.map((group, gIdx) => (
-              <motion.div
-                key={group.id}
-                layout
-                initial={shouldReduce ? false : { opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: Math.min(gIdx * 0.06, 0.3), ease: EASE_OUT }}
-                whileHover={shouldReduce ? undefined : { y: -3 }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#06a3da]/50 hover:shadow-md transition-all duration-300 space-y-4"
-              >
-                <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#06a3da]">
-                  {group.label}
-                </h3>
-                <ul className="space-y-3">
-                  {group.tools.map((tool) => (
-                    <li
-                      key={tool.name}
-                      className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 hover:border-[#06a3da]/40 hover:bg-[#f0f9ff]/60 transition"
-                    >
-                      <p className="text-sm font-extrabold text-[#091e3e]">{tool.name}</p>
-                      <p className="text-xs text-slate-600 mt-0.5">{tool.usage}</p>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
-          </div>
+          {visibleToolkitCategories.length === 1 && visibleToolkitCategories[0] ? (
+            <div className="flex flex-wrap justify-center gap-5">
+              {visibleToolkitCategories[0].tools.map((tool, tIdx) => (
+                <motion.div
+                  key={tool.name}
+                  initial={shouldReduce ? false : { opacity: 0, y: 18, scale: 0.98 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: Math.min(tIdx * 0.06, 0.3), ease: EASE_OUT }}
+                  whileHover={shouldReduce ? undefined : { y: -4 }}
+                  className="group w-full sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.85rem)] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#06a3da]/60 hover:shadow-lg hover:shadow-[#06a3da]/10 transition-all duration-300 space-y-3"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-[#eef9ff] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#06a3da]">
+                      {visibleToolkitCategories[0].label}
+                    </span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-[#091e3e] transition-transform duration-300 group-hover:scale-110 group-hover:bg-[#eef9ff] group-hover:text-[#06a3da]">
+                      <Cpu className="h-4 w-4" />
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
+                    {tool.name}
+                  </h3>
+                  <p className="text-sm text-slate-600 leading-relaxed">{tool.usage}</p>
+                </motion.div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+              {visibleToolkitCategories.map((group, gIdx) => (
+                <motion.div
+                  key={group.id}
+                  layout
+                  initial={shouldReduce ? false : { opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: Math.min(gIdx * 0.06, 0.3), ease: EASE_OUT }}
+                  whileHover={shouldReduce ? undefined : { y: -3 }}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#06a3da]/50 hover:shadow-md transition-all duration-300 space-y-4"
+                >
+                  <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#06a3da]">
+                    {group.label}
+                  </h3>
+                  <ul className="space-y-3">
+                    {group.tools.map((tool) => (
+                      <li
+                        key={tool.name}
+                        className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 hover:border-[#06a3da]/40 hover:bg-[#f0f9ff]/60 transition"
+                      >
+                        <p className="text-sm font-extrabold text-[#091e3e]">{tool.name}</p>
+                        <p className="text-xs text-slate-600 mt-0.5">{tool.usage}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
