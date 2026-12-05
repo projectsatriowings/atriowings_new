@@ -134,11 +134,9 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
             <ul className="space-y-2.5 text-sm">
               {[
                 { label: "Web Development", href: "/services/web-developing" },
-                { label: "Digital Marketing", href: "/services/digital-marketing" },
+                { label: "Digital Marketing & SEO", href: "/services/digital-marketing" },
                 { label: "Product Design", href: "/services/product-design" },
                 { label: "Video Ads & Editing", href: "/services/video-ads" },
-                { label: "Content Writing", href: "/services/content-writing" },
-                { label: "Consultation", href: "/services/consultation" },
               ].map((s) => (
                 <li key={s.href}>
                   <Link href={s.href} className="hover:text-[#06a3da] transition">

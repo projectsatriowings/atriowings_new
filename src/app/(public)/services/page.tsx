@@ -9,7 +9,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Services | Web Development, Digital Marketing & Design",
   description:
-    "Explore Atriowings Technologies services: Web Development, Digital Marketing, Product Design, Video Ads & Editing, Content Writing, and Consultation.",
+    "Explore Atriowings Technologies services: Web Development, Digital Marketing (SEO & Content Writing), Product Design, and Video Ads & Editing.",
 };
 
 export default async function ServicesPage() {

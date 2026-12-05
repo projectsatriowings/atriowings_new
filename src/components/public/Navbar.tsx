@@ -73,16 +73,6 @@ export default function PublicNavbar() {
 
         <div className="hidden lg:flex items-center gap-3">
           <Link
-            href="/portfolio"
-            className={`text-sm font-semibold px-3 py-2 rounded-xl transition ${
-              isActive("/portfolio")
-                ? "text-[#06a3da] bg-[#eef9ff]"
-                : "text-slate-600 hover:text-[#091e3e]"
-            }`}
-          >
-            Portfolio
-          </Link>
-          <Link
             href="/contact"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#091e3e] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#091e3e]/15 transition hover:bg-[#06a3da] hover:shadow-[#06a3da]/25"
           >
@@ -114,7 +104,7 @@ export default function PublicNavbar() {
             className="lg:hidden overflow-hidden border-t border-slate-100 bg-white"
           >
             <div className="px-4 py-4 space-y-1">
-              {[...NAV_LINKS, { label: "Portfolio", href: "/portfolio" }].map((item) => (
+              {NAV_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

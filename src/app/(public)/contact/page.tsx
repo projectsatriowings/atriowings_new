@@ -8,7 +8,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Let's Talk | Contact Atriowings Technologies",
   description:
-    "Contact Atriowings Technologies in Chennai for web development, digital marketing, product design, and IT consultation.",
+    "Contact Atriowings Technologies in Chennai for web development, digital marketing, SEO, content writing, and product design.",
 };
 
 export default async function ContactPage({
