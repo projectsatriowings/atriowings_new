@@ -71,7 +71,6 @@ export default function ServiceDetailClient({
   const [selectedToolkitCat, setSelectedToolkitCat] = useState("All");
   const [activeProcessStep, setActiveProcessStep] = useState(0);
   const [isProcessPaused, setIsProcessPaused] = useState(false);
-  const [videoFilter, setVideoFilter] = useState("All");
 
   useEffect(() => {
     if (shouldReduce || isProcessPaused || content.processSteps.length <= 1) return;
@@ -113,11 +112,6 @@ export default function ServiceDetailClient({
     if (selectedToolkitCat === "All") return content.toolkitCategories;
     return content.toolkitCategories.filter((c) => c.id === selectedToolkitCat);
   }, [content.toolkitCategories, selectedToolkitCat]);
-
-  const visibleVideos = useMemo(() => {
-    if (videoFilter === "All") return VIDEO_ADS_SHOWCASE;
-    return VIDEO_ADS_SHOWCASE.filter((v) => v.category === videoFilter);
-  }, [videoFilter]);
 
   return (
     <motion.div
@@ -711,28 +705,9 @@ export default function ServiceDetailClient({
             </div>
           )}
 
-          {/* Video Ads & Editing Projects (Auto-Rotating 3D Card Deck Carousel) */}
+          {/* Video Ads & Editing Projects (Auto-Rotating 3D Card Deck) */}
           {content.slug === "video-ads" && (
-            <div className="space-y-6">
-              <div className="flex flex-wrap justify-center gap-2">
-                {["All", "Reels", "Ads", "Commercial"].map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setVideoFilter(cat)}
-                    className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                      videoFilter === cat
-                        ? "bg-[#091e3e] text-white shadow-sm"
-                        : "bg-slate-100 text-slate-600 hover:bg-[#eef9ff] hover:text-[#06a3da]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-
-              <VideoCarouselDeck videos={visibleVideos} />
-            </div>
+            <VideoCarouselDeck videos={VIDEO_ADS_SHOWCASE} />
           )}
         </div>
       </section>
