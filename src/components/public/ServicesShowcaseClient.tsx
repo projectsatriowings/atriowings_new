@@ -810,7 +810,7 @@ export default function ServicesShowcaseClient({
           <RevealSection className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#06a3da] via-[#2563eb] to-[#4f46e5] p-8 sm:p-12 text-white shadow-2xl shadow-[#06a3da]/20">
             <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
             <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-3">
+              <div className="lg:col-span-6 space-y-3">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
                   Free 30-Min Strategy Call
@@ -823,18 +823,18 @@ export default function ServicesShowcaseClient({
                   — no obligation.
                 </p>
               </div>
-              <div className="lg:col-span-5 flex lg:justify-end">
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto lg:w-72">
+              <div className="lg:col-span-6 flex lg:justify-end">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
                   <Link
                     href="/contact?tab=quote"
-                    className="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#091e3e] shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-50 whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#091e3e] shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-50 whitespace-nowrap"
                   >
                     Book a Free Consultation
                     <ArrowRight className="h-4 w-4 shrink-0" />
                   </Link>
                   <a
                     href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/15 backdrop-blur-sm px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/25 whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/15 backdrop-blur-sm px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/25 whitespace-nowrap"
                   >
                     <Phone className="h-4 w-4 shrink-0" />
                     <span>{phone.replace(/^(\+91)\s*(\d{5})(\d{5})$/, "$1 $2 $3")}</span>
