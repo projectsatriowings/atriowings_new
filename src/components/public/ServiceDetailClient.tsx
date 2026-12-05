@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -66,16 +66,19 @@ export default function ServiceDetailClient({
   const shouldReduce = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState("All Services");
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedCapId, setExpandedCapId] = useState<string | null>(
-    content.capabilities[0]?.id ?? null
-  );
+  const [expandedCapId, setExpandedCapId] = useState<string | null>(null);
   const [selectedToolkitCat, setSelectedToolkitCat] = useState("All");
   const [activeProcessStep, setActiveProcessStep] = useState(0);
+  const [isProcessPaused, setIsProcessPaused] = useState(false);
   const [videoFilter, setVideoFilter] = useState("All");
-  const [faqCategory, setFaqCategory] = useState<string>(
-    content.faqs.some((f) => f.category) ? content.faqs[0]?.category || "All" : "All"
-  );
-  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  useEffect(() => {
+    if (shouldReduce || isProcessPaused || content.processSteps.length <= 1) return;
+    const timer = setInterval(() => {
+      setActiveProcessStep((prev) => (prev + 1) % content.processSteps.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, [shouldReduce, isProcessPaused, content.processSteps.length]);
 
   const processRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: processProgress } = useScroll({
@@ -109,18 +112,6 @@ export default function ServiceDetailClient({
     if (selectedToolkitCat === "All") return content.toolkitCategories;
     return content.toolkitCategories.filter((c) => c.id === selectedToolkitCat);
   }, [content.toolkitCategories, selectedToolkitCat]);
-
-  const faqCategories = useMemo(() => {
-    const cats = Array.from(
-      new Set(content.faqs.map((f) => f.category).filter((c): c is string => Boolean(c)))
-    );
-    return cats;
-  }, [content.faqs]);
-
-  const visibleFaqs = useMemo(() => {
-    if (faqCategories.length === 0 || faqCategory === "All") return content.faqs;
-    return content.faqs.filter((f) => f.category === faqCategory);
-  }, [content.faqs, faqCategories, faqCategory]);
 
   const visibleVideos = useMemo(() => {
     if (videoFilter === "All") return VIDEO_ADS_SHOWCASE;
@@ -415,39 +406,57 @@ export default function ServiceDetailClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
               {filteredCapabilities.map((cap, idx) => {
                 const isOpen = expandedCapId === cap.id;
                 return (
                   <motion.div
                     key={cap.id}
-                    initial={shouldReduce ? false : { opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    layout
+                    initial={shouldReduce ? false : { opacity: 0, y: 20, scale: 0.98 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
                     viewport={{ once: true, amount: 0.1 }}
                     transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.3), ease: EASE_OUT }}
-                    whileHover={shouldReduce ? undefined : { y: -4 }}
+                    whileHover={shouldReduce ? undefined : { y: -5 }}
                     className={`group rounded-2xl border bg-white p-6 shadow-sm transition-all duration-300 flex flex-col justify-between ${
                       isOpen
-                        ? "border-[#06a3da] shadow-lg shadow-[#06a3da]/10"
-                        : "border-slate-200 hover:border-[#06a3da]/50 hover:shadow-md"
+                        ? "border-[#06a3da] shadow-xl shadow-[#06a3da]/12"
+                        : "border-slate-200 hover:border-[#06a3da]/60 hover:shadow-lg hover:shadow-[#06a3da]/10"
                     }`}
                   >
-                    <div className="space-y-3">
+                    <div className="space-y-4">
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef9ff] px-3 py-1 text-[11px] font-extrabold text-[#06a3da]">
                           <span>{cap.num}</span>
                           <span>&middot;</span>
                           <span>{cap.category}</span>
                         </span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-[#091e3e] transition-transform duration-300 group-hover:scale-110 group-hover:text-[#06a3da]">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-[#091e3e] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#eef9ff] group-hover:text-[#06a3da]">
                           <Sparkles className="h-4 w-4" />
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
-                        {cap.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">{cap.desc}</p>
+                      <div className="space-y-1.5">
+                        <h3 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
+                          {cap.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed">{cap.desc}</p>
+                      </div>
+
+                      {/* Compact Deliverable Tags Always Visible */}
+                      {!isOpen && cap.subServices.length > 0 && (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
+                          {cap.subServices.map((sub) => (
+                            <span
+                              key={sub.name}
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50/90 px-2.5 py-1.5 text-[11px] font-semibold text-[#091e3e] transition-colors group-hover:border-[#06a3da]/20 group-hover:bg-[#f8fcff]"
+                            >
+                              <CheckCircle2 className="h-3 w-3 text-[#06a3da] shrink-0" />
+                              <span className="truncate">{sub.name}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
 
                       <AnimatePresence initial={false}>
                         {isOpen && (
@@ -455,10 +464,10 @@ export default function ServiceDetailClient({
                             initial={{ opacity: 0, height: 0 }}
                             animate={{ opacity: 1, height: "auto" }}
                             exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.28, ease: EASE_OUT }}
+                            transition={{ duration: 0.3, ease: EASE_OUT }}
                             className="overflow-hidden"
                           >
-                            <div className="mt-3 pt-3 border-t border-slate-100 space-y-3">
+                            <div className="pt-3 border-t border-slate-100 space-y-3">
                               <p className="text-xs text-slate-600 leading-relaxed">{cap.detail}</p>
                               <div className="space-y-2">
                                 <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
@@ -483,7 +492,7 @@ export default function ServiceDetailClient({
                       </AnimatePresence>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => setExpandedCapId(isOpen ? null : cap.id)}
@@ -501,7 +510,7 @@ export default function ServiceDetailClient({
                         className="inline-flex items-center gap-1 text-xs font-bold text-[#091e3e] hover:text-[#06a3da] transition"
                       >
                         Discuss
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                       </Link>
                     </div>
                   </motion.div>
@@ -803,16 +812,17 @@ export default function ServiceDetailClient({
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {visibleToolkitCategories.map((group) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+            {visibleToolkitCategories.map((group, gIdx) => (
               <motion.div
                 key={group.id}
                 layout
-                initial={shouldReduce ? false : { opacity: 0, y: 16 }}
+                initial={shouldReduce ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, ease: EASE_OUT }}
-                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4"
+                transition={{ duration: 0.45, delay: Math.min(gIdx * 0.06, 0.3), ease: EASE_OUT }}
+                whileHover={shouldReduce ? undefined : { y: -3 }}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[#06a3da]/50 hover:shadow-md transition-all duration-300 space-y-4"
               >
                 <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#06a3da]">
                   {group.label}
@@ -855,14 +865,21 @@ export default function ServiceDetailClient({
             <p className="text-sm sm:text-base text-slate-600">{content.processSubtitle}</p>
           </motion.div>
 
-          <div ref={processRef} className="relative">
-            {/* Scroll-filling progress track on desktop */}
-            <div className="hidden lg:block absolute top-5 left-8 right-8 h-0.5 rounded-full bg-slate-200 overflow-hidden">
-              <motion.div
-                style={shouldReduce ? { width: "100%" } : { width: lineWidth }}
-                className="h-full rounded-full bg-gradient-to-r from-[#06a3da] via-[#38bdf8] to-[#091e3e]"
-              />
-            </div>
+          <div
+            ref={processRef}
+            className="relative"
+            onMouseEnter={() => setIsProcessPaused(true)}
+            onMouseLeave={() => setIsProcessPaused(false)}
+          >
+            {/* Scroll-filling progress track on desktop for single-row timelines */}
+            {content.processSteps.length <= 4 && (
+              <div className="hidden lg:block absolute top-5 left-8 right-8 h-0.5 rounded-full bg-slate-200 overflow-hidden">
+                <motion.div
+                  style={shouldReduce ? { width: "100%" } : { width: lineWidth }}
+                  className="h-full rounded-full bg-gradient-to-r from-[#06a3da] via-[#38bdf8] to-[#091e3e]"
+                />
+              </div>
+            )}
 
             <div
               className={`grid grid-cols-1 sm:grid-cols-2 gap-8 ${
@@ -963,96 +980,8 @@ export default function ServiceDetailClient({
         </div>
       </section>
 
-      {/* 8. FAQ ACCORDION */}
-      {content.faqs.length > 0 && (
-        <section className="py-20 bg-white">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-            <motion.div
-              initial={shouldReduce ? false : { opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="text-center space-y-2"
-            >
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
-                {content.faqEyebrow}
-              </span>
-              <h2 className="text-3xl font-extrabold text-[#091e3e]">{content.faqHeading}</h2>
-              <p className="text-sm text-slate-600">{content.faqSubtitle}</p>
-            </motion.div>
-
-            {faqCategories.length > 0 && (
-              <div className="flex flex-wrap justify-center gap-2">
-                {faqCategories.map((cat) => (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setFaqCategory(cat);
-                      setOpenFaqIdx(0);
-                    }}
-                    className={`rounded-full px-4 py-2 text-xs font-bold transition cursor-pointer ${
-                      faqCategory === cat
-                        ? "bg-[#091e3e] text-white"
-                        : "bg-slate-100 text-slate-600 hover:bg-[#eef9ff] hover:text-[#06a3da]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="space-y-3">
-              {visibleFaqs.map((faq, idx) => {
-                const isOpen = openFaqIdx === idx;
-                return (
-                  <div
-                    key={faq.q}
-                    className={`rounded-2xl border transition-colors ${
-                      isOpen
-                        ? "border-[#06a3da]/50 bg-[#f8fcff]"
-                        : "border-slate-200 bg-white hover:border-slate-300"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 p-5 text-left cursor-pointer"
-                    >
-                      <span className="font-bold text-[#091e3e] text-sm sm:text-base">{faq.q}</span>
-                      <ChevronDown
-                        className={`h-5 w-5 shrink-0 text-[#06a3da] transition-transform duration-300 ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.28, ease: EASE_OUT }}
-                          className="overflow-hidden"
-                        >
-                          <p className="px-5 pb-5 text-sm text-slate-600 leading-relaxed">
-                            {faq.a}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* 9. LET'S TALK CTA BANNER */}
-      <section className="pb-20 pt-4 bg-white">
+      {/* 8. LET'S TALK CTA BANNER */}
+      <section className="py-20 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#091e3e] via-[#0e366b] to-[#06a3da] p-8 sm:p-12 text-white shadow-2xl">
             <div className="pointer-events-none absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#38bdf8]/20 blur-3xl" />
