@@ -140,8 +140,8 @@ export default function HomeSections({
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -188,24 +188,26 @@ export default function HomeSections({
               </motion.div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-6">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.25 }}
                 className="relative"
               >
-                <div className="overflow-hidden rounded-3xl border border-white/15 aspect-[4/3] bg-[#0d274d] shadow-2xl">
+                {/* Soft radial glow so dark illustration labels remain crisp on navy */}
+                <div className="pointer-events-none absolute -inset-4 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(238,249,255,0.22)_0%,rgba(56,189,248,0.12)_50%,transparent_75%)] blur-2xl" />
+
+                <div className="relative">
                   <img
-                    src={hero.imageUrl || "/img/hero-slide-1.webp"}
-                    alt="Atriowings Technologies Digital Solutions"
-                    className="h-full w-full object-cover"
+                    src="/img/hero-services-isometric.png"
+                    alt="Web & Software Development, Product Design, Digital Marketing, and Video Ads"
+                    className="w-full h-auto object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.4)]"
                   />
-                  <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-t from-[#091e3e]/80 via-transparent to-transparent" />
                 </div>
 
-                {/* Integrated bottom strip instead of separate mini cards */}
-                <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-4 text-sm">
+                {/* Integrated bottom strip */}
+                <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-sm">
                   <div>
                     <span className="text-slate-400">Experience</span>
                     <p className="font-extrabold text-white">6+ Years</p>
