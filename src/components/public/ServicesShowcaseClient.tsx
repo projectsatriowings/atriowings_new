@@ -476,44 +476,62 @@ export default function ServicesShowcaseClient({
                   const num = String(idx + 1).padStart(2, "0");
 
                   return (
-                    <button
+                    <motion.div
                       key={service.id}
-                      type="button"
-                      onClick={() => setActiveIndex(idx)}
-                      className={`relative w-full text-left rounded-2xl border p-4 transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                        isActive
-                          ? "border-[#06a3da]/50 bg-[#f8fcff] shadow-md shadow-[#06a3da]/10"
-                          : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70"
-                      }`}
+                      initial={shouldReduce ? false : { opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT }}
+                      whileHover={shouldReduce ? undefined : { y: -3 }}
                     >
-                      {isActive && (
-                        <motion.span
-                          layoutId="active-discipline-bar"
-                          transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                          className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[#06a3da]"
-                        />
-                      )}
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${meta.accentBg} ${meta.accentText}`}
-                        >
-                          <Icon className="h-5 w-5" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-sm font-extrabold text-[#091e3e] truncate">
-                            {service.eyebrow}
-                          </p>
-                          <p className="text-xs text-slate-500 truncate">{meta.subtitle}</p>
-                        </div>
-                      </div>
-                      <span
-                        className={`text-xs font-bold shrink-0 ${
-                          isActive ? "text-[#06a3da]" : "text-slate-400"
+                      <Link
+                        href={`/services/${service.slug}`}
+                        onMouseEnter={() => setActiveIndex(idx)}
+                        onFocus={() => setActiveIndex(idx)}
+                        className={`group relative w-full text-left rounded-2xl border p-4 transition-all duration-300 flex items-center justify-between gap-3 ${
+                          isActive
+                            ? "border-[#06a3da]/55 bg-[#f0f9ff] shadow-md shadow-[#06a3da]/12"
+                            : "border-slate-200/80 bg-white hover:border-[#06a3da]/45 hover:bg-[#f8fcff] hover:shadow-md hover:shadow-[#06a3da]/10"
                         }`}
                       >
-                        {num}
-                      </span>
-                    </button>
+                        {isActive && (
+                          <motion.span
+                            layoutId="active-discipline-bar"
+                            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                            className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[#06a3da]"
+                          />
+                        )}
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div
+                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${meta.accentBg} ${meta.accentText}`}
+                          >
+                            <Icon className="h-5 w-5" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-sm font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors truncate">
+                              {service.eyebrow}
+                            </p>
+                            <p className="text-xs text-slate-500 truncate">{meta.subtitle}</p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span
+                            className={`text-xs font-bold ${
+                              isActive ? "text-[#06a3da]" : "text-slate-400 group-hover:text-[#06a3da]"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <ArrowRight
+                            className={`h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 ${
+                              isActive
+                                ? "text-[#06a3da]"
+                                : "text-slate-300 group-hover:text-[#06a3da]"
+                            }`}
+                          />
+                        </div>
+                      </Link>
+                    </motion.div>
                   );
                 })}
 
@@ -649,77 +667,6 @@ export default function ServicesShowcaseClient({
               </div>
             </div>
           )}
-
-          {/* 4 Clickable Service Cards Grid (Using Website Images -> Opens Dedicated Service Page) */}
-          <div className="mt-16 pt-12 border-t border-slate-100">
-            <RevealSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
-                  Explore Each Service
-                </span>
-                <h3 className="mt-1 text-2xl font-extrabold text-[#091e3e]">
-                  Click any service to open its dedicated page
-                </h3>
-              </div>
-              <p className="text-xs sm:text-sm text-slate-500">
-                Includes live web portfolios, software products, video reels &amp; SEO deliverables
-              </p>
-            </RevealSection>
-
-            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {services.map((service, idx) => {
-                const meta = DISCIPLINE_META[service.slug] ?? {
-                  subtitle: "End-to-end digital execution",
-                  icon: Layers,
-                  accentBg: "bg-[#eef9ff]",
-                  accentText: "text-[#06a3da]",
-                  fallbackImage: "/img/Services/webdesiging1.webp",
-                };
-                return (
-                  <StaggerCard key={service.id}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all hover:border-[#06a3da]/50 hover:shadow-xl"
-                    >
-                      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                        <img
-                          src={service.imageUrl || meta.fallbackImage}
-                          alt={service.eyebrow}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e]/55 via-transparent to-transparent" />
-                        <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-extrabold text-[#091e3e] shadow-sm">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        {service.metricValue && (
-                          <span className="absolute bottom-3 left-3 rounded-full bg-emerald-500/90 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                            {service.metricValue}
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
-                        <div className="space-y-1.5">
-                          <h4 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
-                            {service.eyebrow}
-                          </h4>
-                          <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                            {service.shortDesc}
-                          </p>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-3 border-t border-slate-100 text-xs font-bold text-[#06a3da]">
-                          <span>Explore {service.eyebrow}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </div>
-                      </div>
-                    </Link>
-                  </StaggerCard>
-                );
-              })}
-            </StaggerGrid>
-          </div>
         </div>
       </section>
 
