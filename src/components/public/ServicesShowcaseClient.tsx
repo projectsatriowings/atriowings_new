@@ -562,16 +562,30 @@ export default function ServicesShowcaseClient({
                     transition={{ duration: 0.35, ease: EASE_OUT }}
                     className="rounded-3xl border border-slate-200/90 bg-white p-5 sm:p-7 shadow-xl shadow-slate-900/5 space-y-7"
                   >
-                    {/* Visual Stage Using Website Image */}
+                    {/* Visual Stage Using Website Image or Video Preview */}
                     <Link
                       href={`/services/${activeService.slug}`}
-                      className="group relative block overflow-hidden rounded-2xl border border-slate-100 bg-slate-900 aspect-[16/9]"
+                      className="group relative block overflow-hidden rounded-2xl border border-slate-100 bg-[#091e3e] aspect-[16/9]"
                     >
-                      <img
-                        src={activeService.imageUrl || activeMeta.fallbackImage}
-                        alt={activeService.eyebrow}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      {activeService.slug === "video-ads" ? (
+                        <video
+                          src={encodeURI(
+                            "/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.25 PM.mp4"
+                          ) + "#t=0.1"}
+                          poster={activeService.imageUrl || activeMeta.fallbackImage}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <img
+                          src={activeService.imageUrl || activeMeta.fallbackImage}
+                          alt={activeService.eyebrow}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e]/70 via-[#091e3e]/10 to-transparent" />
 
                       {/* Floating Top-Left Pill */}

@@ -236,11 +236,23 @@ export default function ServiceDetailClient({
                   transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
                   className="overflow-hidden rounded-3xl border border-white/20 bg-slate-900 aspect-[4/3] shadow-2xl relative"
                 >
-                  <img
-                    src={content.heroVisualImage}
-                    alt={content.heroVisualAlt}
-                    className="h-full w-full object-cover"
-                  />
+                  {content.slug === "video-ads" && VIDEO_ADS_SHOWCASE[0] ? (
+                    <video
+                      src={`${VIDEO_ADS_SHOWCASE[0].src}#t=0.1`}
+                      poster={content.heroVisualImage}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-contain bg-[#091e3e]"
+                    />
+                  ) : (
+                    <img
+                      src={content.heroVisualImage}
+                      alt={content.heroVisualAlt}
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                   <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e]/75 via-transparent to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#091e3e]/85 backdrop-blur-md px-4 py-3">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -730,13 +742,13 @@ export default function ServiceDetailClient({
                     className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:border-[#06a3da]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                   >
                     <div>
-                      <div className="aspect-[16/10] bg-[#091e3e] overflow-hidden relative">
+                      <div className="aspect-[4/5] bg-[#091e3e] overflow-hidden relative">
                         <video
-                          src={video.src}
+                          src={`${video.src}#t=0.1`}
                           controls
                           playsInline
                           preload="metadata"
-                          className="h-full w-full object-cover"
+                          className="h-full w-full object-contain"
                         />
                       </div>
                       <div className="p-6 space-y-2">
