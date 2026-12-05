@@ -221,6 +221,8 @@ model BlogPost {
   tags           BlogTag[]
   status         PublishStatus @default(DRAFT)
   isFeatured     Boolean       @default(false)
+  readTime       String?
+  viewCount      Int           @default(0)
   publishedAt    DateTime?
   seoTitle       String?
   seoDescription String?

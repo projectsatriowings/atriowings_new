@@ -22,7 +22,7 @@ export default async function AdminLoginPage() {
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/15 bg-white/95 backdrop-blur-xl p-8 shadow-2xl">
         <div className="mb-8 flex flex-col items-center text-center">
           <img
-            src="/img/logo.webp"
+            src="/img/brand-logo.png"
             alt="Atriowings Technologies"
             className="h-12 w-auto object-contain mb-4"
           />

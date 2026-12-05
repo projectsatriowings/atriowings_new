@@ -24,6 +24,11 @@ export const metadata: Metadata = {
   },
   description:
     "Atriowings Technologies delivers expert web development, SEO, digital marketing, product design, and multimedia services to help your business grow.",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     title: "Atriowings Technologies | Web Development & Digital Marketing",
     description:

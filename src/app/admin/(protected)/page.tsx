@@ -16,6 +16,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminDashboardPage() {
   const [
     publishedBlogs,
+    blogViewsAgg,
     totalServices,
     activeJobs,
     totalApplications,
@@ -28,6 +29,7 @@ export default async function AdminDashboardPage() {
     recentAuditLogs,
   ] = await Promise.all([
     prisma.blogPost.count({ where: { status: "PUBLISHED" } }),
+    prisma.blogPost.aggregate({ _sum: { viewCount: true } }),
     prisma.service.count(),
     prisma.jobOpening.count({ where: { isPublished: true } }),
     prisma.careerApplication.count(),
@@ -55,6 +57,7 @@ export default async function AdminDashboardPage() {
     {
       label: "Published Blogs",
       value: publishedBlogs,
+      sub: `${(blogViewsAgg._sum.viewCount ?? 0).toLocaleString()} Total Views`,
       href: "/admin/blogs",
       icon: Newspaper,
       accent: "bg-sky-50 text-[#06a3da]",

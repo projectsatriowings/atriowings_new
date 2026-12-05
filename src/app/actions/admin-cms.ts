@@ -13,6 +13,7 @@ import {
 } from "@/lib/validations";
 import { deleteStoredFile, saveMediaAssetFile } from "@/lib/storage";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { isHtmlContent, sanitizeBlogHtml } from "@/lib/sanitize-html";
 import { ApplicationStatus, EnquiryStatus, PublishStatus } from "@prisma/client";
 
 export interface ActionResponse {
@@ -365,6 +366,7 @@ export async function upsertBlogPostAction(
     categoryId: formData.get("categoryId") || "",
     status: formData.get("status") || "DRAFT",
     isFeatured: formData.get("isFeatured") === "on",
+    readTime: formData.get("readTime") || "",
     publishedAt: formData.get("publishedAt") || "",
     seoTitle: formData.get("seoTitle") || "",
     seoDescription: formData.get("seoDescription") || "",
@@ -378,16 +380,21 @@ export async function upsertBlogPostAction(
     };
   }
 
+  const sanitizedContent = isHtmlContent(parsed.data.content)
+    ? sanitizeBlogHtml(parsed.data.content)
+    : parsed.data.content;
+
   const data = {
     title: parsed.data.title,
     slug: parsed.data.slug,
     excerpt: parsed.data.excerpt,
-    content: parsed.data.content,
+    content: sanitizedContent,
     coverImage: parsed.data.coverImage || null,
     authorName: parsed.data.authorName,
     categoryId: parsed.data.categoryId || null,
     status: parsed.data.status as PublishStatus,
     isFeatured: parsed.data.isFeatured,
+    readTime: parsed.data.readTime || null,
     publishedAt:
       parsed.data.status === "PUBLISHED"
         ? parsed.data.publishedAt
@@ -399,9 +406,24 @@ export async function upsertBlogPostAction(
     ogImage: parsed.data.ogImage || null,
   };
 
-  const saved = id
-    ? await prisma.blogPost.update({ where: { id }, data })
-    : await prisma.blogPost.create({ data });
+  let saved;
+  try {
+    saved = id
+      ? await prisma.blogPost.update({ where: { id }, data })
+      : await prisma.blogPost.create({ data });
+  } catch (err) {
+    const msg = (err as Error).message || "";
+    if (msg.includes("Unique constraint") || msg.includes("P2002")) {
+      return {
+        success: false,
+        message: "A blog post with this URL slug already exists. Please use a unique slug.",
+      };
+    }
+    return {
+      success: false,
+      message: "Failed to save blog post. Please check your inputs and try again.",
+    };
+  }
 
   await logAdminAction({
     adminId: session.admin.id,
@@ -719,4 +741,46 @@ export async function deleteMediaAssetAction(formData: FormData): Promise<void> 
   });
 
   revalidatePath("/admin/media");
+}
+
+export async function uploadBlogCoverImageAction(
+  formData: FormData
+): Promise<{ success: boolean; message: string; url?: string }> {
+  const session = await requireAdminSession();
+  const rate = await checkRateLimit(`media-upload:${session.admin.id}`, 30, 10 * 60 * 1000);
+  if (!rate.allowed) {
+    return { success: false, message: "Upload rate limit reached. Please wait a few minutes." };
+  }
+  const file = formData.get("file") as File | null;
+  if (!file || file.size === 0) {
+    return { success: false, message: "Please select an image file." };
+  }
+
+  try {
+    const stored = await saveMediaAssetFile(file, "blogs");
+    const asset = await prisma.mediaAsset.create({
+      data: {
+        filename: stored.filename,
+        storageKey: stored.storageKey,
+        url: stored.url,
+        mimeType: stored.mimeType,
+        size: stored.size,
+        category: "blogs",
+        altText: stored.filename,
+      },
+    });
+
+    await logAdminAction({
+      adminId: session.admin.id,
+      action: "MEDIA_UPLOADED",
+      entityType: "MediaAsset",
+      entityId: asset.id,
+      metadata: { filename: asset.filename, category: "blogs" },
+    });
+
+    revalidatePath("/admin/media");
+    return { success: true, message: "Image uploaded.", url: asset.url };
+  } catch (err) {
+    return { success: false, message: (err as Error).message };
+  }
 }
