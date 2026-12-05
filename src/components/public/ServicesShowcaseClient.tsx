@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
@@ -143,7 +143,17 @@ export default function ServicesShowcaseClient({
   phone: string;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [activeWorkStep, setActiveWorkStep] = useState(0);
+  const [isTimelinePaused, setIsTimelinePaused] = useState(false);
   const shouldReduce = useReducedMotion();
+
+  useEffect(() => {
+    if (shouldReduce || isTimelinePaused) return;
+    const timer = setInterval(() => {
+      setActiveWorkStep((prev) => (prev + 1) % WORK_STEPS.length);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [shouldReduce, isTimelinePaused]);
 
   const activeService = services[activeIndex] ?? services[0];
   const activeMeta = activeService
@@ -776,30 +786,102 @@ export default function ServicesShowcaseClient({
             </p>
           </RevealSection>
 
-          <div className="relative">
-            <div className="hidden lg:block absolute top-5 left-12 right-12 h-0.5 bg-gradient-to-r from-[#06a3da] via-slate-200 to-slate-200" />
-            <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-              {WORK_STEPS.map((step) => (
-                <StaggerCard key={step.num} className="relative space-y-4">
-                  <div
-                    className={`relative z-10 flex h-10 w-10 items-center justify-center rounded-xl text-xs font-extrabold shadow-sm ${
-                      step.active
-                        ? "bg-[#06a3da] text-white shadow-[#06a3da]/30"
-                        : "border border-slate-200 bg-white text-[#091e3e]"
-                    }`}
+          <div
+            className="relative"
+            onMouseEnter={() => setIsTimelinePaused(true)}
+            onMouseLeave={() => setIsTimelinePaused(false)}
+          >
+            {/* Track & Animated Progress Line */}
+            <div className="hidden lg:block absolute top-9 left-8 right-8 h-0.5 rounded-full bg-slate-200 overflow-hidden">
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-[#06a3da] via-[#38bdf8] to-[#6366f1]"
+                animate={{
+                  width: `${(activeWorkStep / (WORK_STEPS.length - 1)) * 100}%`,
+                }}
+                transition={{ duration: 0.6, ease: EASE_OUT }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {WORK_STEPS.map((step, idx) => {
+                const isActive = idx === activeWorkStep;
+                const isCompleted = idx < activeWorkStep;
+
+                return (
+                  <motion.button
+                    key={step.num}
+                    type="button"
+                    onClick={() => setActiveWorkStep(idx)}
+                    onMouseEnter={() => setActiveWorkStep(idx)}
+                    initial={shouldReduce ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: idx * 0.1, ease: EASE_OUT }}
+                    className="group relative flex flex-col items-start text-left rounded-2xl p-4 transition-colors cursor-pointer"
                   >
-                    {step.num}
-                  </div>
-                  <div className="space-y-2">
-                    <h3 className="text-lg font-extrabold text-[#091e3e]">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-                    <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-[#06a3da]">
-                      {step.duration}
-                    </span>
-                  </div>
-                </StaggerCard>
-              ))}
-            </StaggerGrid>
+                    {isActive && (
+                      <motion.div
+                        layoutId="active-work-step-bg"
+                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                        className="absolute inset-0 rounded-2xl border border-[#06a3da]/30 bg-[#f8fcff] shadow-lg shadow-[#06a3da]/10"
+                      />
+                    )}
+
+                    {/* Step Number Badge */}
+                    <div className="relative z-10 mb-5 flex items-center justify-center">
+                      {isActive && !shouldReduce && (
+                        <motion.span
+                          initial={{ scale: 0.85, opacity: 0.6 }}
+                          animate={{ scale: 1.45, opacity: 0 }}
+                          transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
+                          className="absolute inset-0 rounded-xl bg-[#06a3da]/40"
+                        />
+                      )}
+                      <motion.div
+                        animate={{ scale: isActive ? 1.08 : 1 }}
+                        transition={{ type: "spring", stiffness: 380, damping: 24 }}
+                        className={`relative flex h-10 w-10 items-center justify-center rounded-xl text-xs font-extrabold transition-colors ${
+                          isActive
+                            ? "bg-gradient-to-br from-[#06a3da] to-[#2563eb] text-white shadow-md shadow-[#06a3da]/35"
+                            : isCompleted
+                              ? "bg-[#06a3da] text-white shadow-sm"
+                              : "border border-slate-200 bg-white text-[#091e3e] group-hover:border-[#06a3da]/50"
+                        }`}
+                      >
+                        {step.num}
+                      </motion.div>
+                    </div>
+
+                    {/* Step Copy */}
+                    <div className="relative z-10 flex flex-1 flex-col justify-between space-y-3 w-full">
+                      <div className="space-y-2">
+                        <h3
+                          className={`text-lg font-extrabold transition-colors ${
+                            isActive ? "text-[#06a3da]" : "text-[#091e3e]"
+                          }`}
+                        >
+                          {step.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                          {step.desc}
+                        </p>
+                      </div>
+                      <div className="pt-1">
+                        <span
+                          className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                            isActive
+                              ? "bg-[#06a3da] text-white"
+                              : "bg-slate-100 text-[#06a3da]"
+                          }`}
+                        >
+                          {step.duration}
+                        </span>
+                      </div>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
