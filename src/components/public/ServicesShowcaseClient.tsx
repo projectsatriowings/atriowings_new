@@ -817,16 +817,8 @@ export default function ServicesShowcaseClient({
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.5, delay: idx * 0.1, ease: EASE_OUT }}
-                    className="group relative flex flex-col items-start text-left rounded-2xl p-4 transition-colors cursor-pointer"
+                    className="group relative flex flex-col items-start text-left p-4 cursor-pointer"
                   >
-                    {isActive && (
-                      <motion.div
-                        layoutId="active-work-step-bg"
-                        transition={{ type: "spring", stiffness: 320, damping: 28 }}
-                        className="absolute inset-0 rounded-2xl border border-[#06a3da]/30 bg-[#f8fcff] shadow-lg shadow-[#06a3da]/10"
-                      />
-                    )}
-
                     {/* Step Number Badge */}
                     <div className="relative z-10 mb-5 flex items-center justify-center">
                       {isActive && !shouldReduce && (
@@ -840,7 +832,7 @@ export default function ServicesShowcaseClient({
                       <motion.div
                         animate={{ scale: isActive ? 1.08 : 1 }}
                         transition={{ type: "spring", stiffness: 380, damping: 24 }}
-                        className={`relative flex h-10 w-10 items-center justify-center rounded-xl text-xs font-extrabold transition-colors ${
+                        className={`relative flex h-10 w-10 items-center justify-center rounded-xl text-xs font-extrabold transition-colors duration-300 ${
                           isActive
                             ? "bg-gradient-to-br from-[#06a3da] to-[#2563eb] text-white shadow-md shadow-[#06a3da]/35"
                             : isCompleted
@@ -855,25 +847,13 @@ export default function ServicesShowcaseClient({
                     {/* Step Copy */}
                     <div className="relative z-10 flex flex-1 flex-col justify-between space-y-3 w-full">
                       <div className="space-y-2">
-                        <h3
-                          className={`text-lg font-extrabold transition-colors ${
-                            isActive ? "text-[#06a3da]" : "text-[#091e3e]"
-                          }`}
-                        >
-                          {step.title}
-                        </h3>
+                        <h3 className="text-lg font-extrabold text-[#091e3e]">{step.title}</h3>
                         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                           {step.desc}
                         </p>
                       </div>
                       <div className="pt-1">
-                        <span
-                          className={`inline-block rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
-                            isActive
-                              ? "bg-[#06a3da] text-white"
-                              : "bg-slate-100 text-[#06a3da]"
-                          }`}
-                        >
+                        <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-[#06a3da]">
                           {step.duration}
                         </span>
                       </div>
