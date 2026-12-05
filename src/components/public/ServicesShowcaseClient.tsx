@@ -823,21 +823,23 @@ export default function ServicesShowcaseClient({
                   — no obligation.
                 </p>
               </div>
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
-                <Link
-                  href="/contact?tab=quote"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#091e3e] shadow-lg transition hover:bg-slate-100"
-                >
-                  Book a Free Consultation
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href={`tel:${phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 backdrop-blur-sm px-6 py-3 text-sm font-bold text-white transition hover:bg-white/20"
-                >
-                  <Phone className="h-4 w-4" />
-                  {phone}
-                </a>
+              <div className="lg:col-span-5 flex lg:justify-end">
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto lg:w-72">
+                  <Link
+                    href="/contact?tab=quote"
+                    className="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-extrabold text-[#091e3e] shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-50 whitespace-nowrap"
+                  >
+                    Book a Free Consultation
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </Link>
+                  <a
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
+                    className="inline-flex w-full sm:w-auto lg:w-full items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/15 backdrop-blur-sm px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/25 whitespace-nowrap"
+                  >
+                    <Phone className="h-4 w-4 shrink-0" />
+                    <span>{phone.replace(/^(\+91)\s*(\d{5})(\d{5})$/, "$1 $2 $3")}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </RevealSection>
