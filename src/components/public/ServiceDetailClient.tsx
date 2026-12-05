@@ -30,6 +30,7 @@ import {
   VIDEO_ADS_SHOWCASE,
   type ServicePageContent,
 } from "@/data/serviceShowcaseData";
+import VideoCarouselDeck from "@/components/public/VideoCarouselDeck";
 
 export interface PortfolioProjectItem {
   id: string;
@@ -534,7 +535,7 @@ export default function ServiceDetailClient({
       </section>
 
       {/* 4. SERVICE-SPECIFIC PROJECTS GALLERY */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white overflow-x-clip">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div className="space-y-2">
@@ -710,10 +711,10 @@ export default function ServiceDetailClient({
             </div>
           )}
 
-          {/* Video Ads & Editing Projects (6 Real MP4 Reels with Category Filter) */}
+          {/* Video Ads & Editing Projects (Auto-Rotating 3D Card Deck Carousel) */}
           {content.slug === "video-ads" && (
-            <div className="space-y-8">
-              <div className="flex flex-wrap gap-2">
+            <div className="space-y-6">
+              <div className="flex flex-wrap justify-center gap-2">
                 {["All", "Reels", "Ads", "Commercial"].map((cat) => (
                   <button
                     key={cat}
@@ -730,47 +731,7 @@ export default function ServiceDetailClient({
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                {visibleVideos.map((video, idx) => (
-                  <motion.div
-                    key={video.id}
-                    initial={shouldReduce ? false : { opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.5, delay: Math.min(idx * 0.07, 0.35), ease: EASE_OUT }}
-                    whileHover={shouldReduce ? undefined : { y: -4 }}
-                    className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:border-[#06a3da]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="aspect-[4/5] bg-[#091e3e] overflow-hidden relative">
-                        <video
-                          src={`${video.src}#t=0.1`}
-                          controls
-                          playsInline
-                          preload="metadata"
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-                      <div className="p-6 space-y-2">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-[#eef9ff] px-3 py-0.5 text-[11px] font-bold text-[#06a3da]">
-                            {video.format}
-                          </span>
-                          <span className="text-[11px] font-semibold text-slate-400">
-                            {video.category}
-                          </span>
-                        </div>
-                        <h3 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
-                          {video.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                          {video.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+              <VideoCarouselDeck videos={visibleVideos} />
             </div>
           )}
         </div>
