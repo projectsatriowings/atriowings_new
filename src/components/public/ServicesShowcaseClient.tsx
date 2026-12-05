@@ -511,7 +511,7 @@ export default function ServicesShowcaseClient({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
-            className="text-center max-w-3xl mx-auto space-y-4 mb-12"
+            className="text-center max-w-5xl mx-auto space-y-4 mb-12"
           >
             <motion.div
               initial={shouldReduce ? false : { opacity: 0, scale: 0.92 }}
@@ -540,7 +540,7 @@ export default function ServicesShowcaseClient({
               />
             </motion.div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#091e3e] leading-[1.15] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl lg:text-[2.65rem] lg:whitespace-nowrap font-extrabold text-[#091e3e] leading-[1.15] tracking-tight">
               <motion.span
                 initial={shouldReduce ? false : { opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
