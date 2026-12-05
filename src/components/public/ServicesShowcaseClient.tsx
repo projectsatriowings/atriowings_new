@@ -7,7 +7,9 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
   CheckCircle2,
+  ChevronDown,
   Code2,
   Gauge,
   Layers,
@@ -15,7 +17,9 @@ import {
   Phone,
   Sparkles,
   Star,
+  Tag,
   TrendingUp,
+  Users,
   Video,
 } from "lucide-react";
 import { RevealSection, StaggerCard, StaggerGrid } from "@/components/motion/MotionPrimitives";
@@ -305,16 +309,35 @@ export default function ServicesShowcaseClient({
                 className="relative mx-auto max-w-lg"
               >
                 {/* Main Growth Card */}
-                <div className="rounded-3xl border border-slate-200/80 bg-white/95 backdrop-blur-xl p-6 sm:p-8 shadow-2xl shadow-slate-900/10">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-semibold text-slate-500">
-                      Client Growth Overview
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-500">
+                <div className="rounded-[26px] border border-slate-200/80 bg-white/95 backdrop-blur-xl p-6 sm:p-7 shadow-[0_24px_60px_rgba(9,30,62,0.12)]">
+                  {/* Top Row: PageSpeed + Last 90 days */}
+                  <div className="flex items-center justify-between gap-3 mb-5">
+                    <button
+                      type="button"
+                      onClick={() => jumpToService("web-developing")}
+                      className="flex items-center gap-3 text-left cursor-pointer group"
+                    >
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100/90 text-sm font-extrabold text-[#059669] transition-transform group-hover:scale-105">
+                        99
+                      </span>
+                      <div>
+                        <p className="text-sm font-extrabold text-[#091e3e] leading-tight">
+                          PageSpeed
+                        </p>
+                        <p className="text-xs text-slate-500">Web Development</p>
+                      </div>
+                    </button>
+
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-slate-50 px-3.5 py-1.5 text-xs font-semibold text-slate-600">
                       Last 90 days
+                      <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
                     </span>
                   </div>
 
+                  {/* Overview Label & Stat */}
+                  <p className="text-xs font-semibold text-slate-500 mb-1">
+                    Client Growth Overview
+                  </p>
                   <div className="flex items-baseline gap-2.5">
                     <span className="text-4xl font-extrabold tracking-tight text-[#091e3e]">
                       +248%
@@ -324,112 +347,154 @@ export default function ServicesShowcaseClient({
                     </span>
                   </div>
 
-                  {/* Animated SVG Growth Curve */}
-                  <div className="my-5 h-24 w-full overflow-hidden">
-                    <svg viewBox="0 0 360 90" className="h-full w-full" fill="none">
+                  {/* Animated SVG Growth Curve with Data Nodes */}
+                  <div className="my-4 h-24 w-full overflow-hidden">
+                    <svg viewBox="0 0 360 92" className="h-full w-full" fill="none">
                       <defs>
                         <linearGradient id="growthArea" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#06a3da" stopOpacity="0.22" />
-                          <stop offset="100%" stopColor="#06a3da" stopOpacity="0" />
+                          <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.22" />
+                          <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
                         </linearGradient>
                       </defs>
                       <path
-                        d="M 8 76 C 65 74, 110 62, 165 54 C 225 46, 275 30, 352 10 L 352 88 L 8 88 Z"
+                        d="M 10 76 C 72 68, 128 58, 185 48 C 242 38, 286 22, 344 12 L 344 90 L 10 90 Z"
                         fill="url(#growthArea)"
                       />
                       <motion.path
-                        d="M 8 76 C 65 74, 110 62, 165 54 C 225 46, 275 30, 352 10"
-                        stroke="#06a3da"
-                        strokeWidth="3"
+                        d="M 10 76 C 72 68, 128 58, 185 48 C 242 38, 286 22, 344 12"
+                        stroke="#0284c7"
+                        strokeWidth="2.8"
                         strokeLinecap="round"
                         initial={shouldReduce ? false : { pathLength: 0 }}
                         animate={{ pathLength: 1 }}
                         transition={{ duration: 1.4, delay: 0.3, ease: EASE_OUT }}
                       />
-                      <circle cx="352" cy="10" r="4.5" fill="#06a3da" />
+                      {[
+                        { cx: 56, cy: 70 },
+                        { cx: 152, cy: 54 },
+                        { cx: 234, cy: 38 },
+                        { cx: 304, cy: 20, ring: true },
+                      ].map((pt, i) => (
+                        <motion.g
+                          key={i}
+                          initial={shouldReduce ? false : { scale: 0, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          transition={{ duration: 0.35, delay: 0.45 + i * 0.2 }}
+                        >
+                          {pt.ring && (
+                            <circle cx={pt.cx} cy={pt.cy} r="7" fill="#ffffff" />
+                          )}
+                          <circle
+                            cx={pt.cx}
+                            cy={pt.cy}
+                            r={pt.ring ? 4.5 : 3.5}
+                            fill="#0284c7"
+                            stroke="#ffffff"
+                            strokeWidth="1.5"
+                          />
+                        </motion.g>
+                      ))}
                     </svg>
                   </div>
 
+                  {/* 3 Bottom KPI Cards with Icon Tiles */}
                   <div className="grid grid-cols-3 gap-2.5">
                     {[
-                      { value: "5.8x", label: "ROAS" },
-                      { value: "99", label: "PageSpeed" },
-                      { value: "-42%", label: "Bounce rate" },
-                    ].map((kpi) => (
-                      <div
-                        key={kpi.label}
-                        className="rounded-xl border border-slate-100 bg-slate-50/80 px-3 py-2.5 text-center"
-                      >
-                        <p className="text-base font-extrabold text-[#091e3e]">{kpi.value}</p>
-                        <p className="text-[11px] font-medium text-slate-500">{kpi.label}</p>
-                      </div>
-                    ))}
+                      {
+                        value: "5.8x",
+                        label: "ROAS",
+                        icon: BarChart3,
+                        iconBg: "bg-[#eef6ff] text-[#2563eb]",
+                      },
+                      {
+                        value: "99",
+                        label: "PageSpeed",
+                        icon: Users,
+                        iconBg: "bg-[#eef9ff] text-[#06a3da]",
+                      },
+                      {
+                        value: "-42%",
+                        label: "Bounce rate",
+                        icon: TrendingUp,
+                        iconBg: "bg-purple-50 text-[#7c3aed]",
+                      },
+                    ].map((kpi) => {
+                      const KpiIcon = kpi.icon;
+                      return (
+                        <div
+                          key={kpi.label}
+                          className="flex items-center gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/90 px-3 py-2.5"
+                        >
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${kpi.iconBg}`}
+                          >
+                            <KpiIcon className="h-4 w-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm sm:text-base font-extrabold text-[#091e3e] leading-tight">
+                              {kpi.value}
+                            </p>
+                            <p className="text-[11px] font-medium text-slate-500 truncate">
+                              {kpi.label}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
 
-                {/* Floating Pill: Top Left */}
-                <motion.button
-                  type="button"
-                  onClick={() => jumpToService("web-developing")}
-                  animate={shouldReduce ? undefined : { y: [0, -6, 0] }}
-                  transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
-                  className="hidden sm:flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-lg shadow-slate-900/5 absolute -top-6 -left-6 cursor-pointer hover:border-[#06a3da] transition"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-50 text-xs font-extrabold text-[#10b981]">
-                    99
-                  </span>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-[#091e3e]">PageSpeed</p>
-                    <p className="text-[10px] text-slate-500">Web Development</p>
-                  </div>
-                </motion.button>
-
-                {/* Floating Pill: Middle Right */}
+                {/* Floating Pill: Middle Right (Rose Glow) */}
                 <motion.button
                   type="button"
                   onClick={() => jumpToService("video-ads")}
                   animate={shouldReduce ? undefined : { y: [0, 6, 0] }}
                   transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut", delay: 0.4 }}
-                  className="hidden sm:flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-lg shadow-slate-900/5 absolute top-1/3 -right-6 cursor-pointer hover:border-rose-300 transition"
+                  className="hidden sm:flex items-center gap-3 rounded-full border border-rose-100 bg-white px-4 py-2.5 shadow-[0_14px_34px_rgba(244,63,94,0.18)] absolute top-14 -right-6 cursor-pointer hover:border-rose-300 transition"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-50 text-rose-500">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-50 text-rose-500">
                     <Video className="h-4 w-4" />
                   </span>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-[#091e3e]">3x Engagement</p>
+                  <div className="text-left pr-1">
+                    <p className="text-xs font-extrabold text-[#091e3e]">3x Engagement</p>
                     <p className="text-[10px] text-slate-500">Video Ads &amp; Editing</p>
                   </div>
                 </motion.button>
 
-                {/* Floating Pill: Bottom Left */}
+                {/* Floating Pill: Bottom Left (Purple Glow) */}
                 <motion.button
                   type="button"
                   onClick={() => jumpToService("product-design")}
                   animate={shouldReduce ? undefined : { y: [0, -5, 0] }}
                   transition={{ duration: 5.1, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
-                  className="hidden sm:flex items-center gap-2.5 rounded-2xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-lg shadow-slate-900/5 absolute -bottom-5 left-2 cursor-pointer hover:border-indigo-300 transition"
+                  className="hidden sm:flex items-center gap-3 rounded-full border border-purple-100 bg-white px-4 py-2.5 shadow-[0_14px_34px_rgba(139,92,246,0.2)] absolute -bottom-5 -left-4 cursor-pointer hover:border-purple-300 transition"
                 >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-50 text-[#6366f1]">
-                    <PenTool className="h-4 w-4" />
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-purple-100/80 text-[#7c3aed]">
+                    <Tag className="h-4 w-4" />
                   </span>
-                  <div className="text-left">
-                    <p className="text-xs font-bold text-[#091e3e]">+85% Usability</p>
+                  <div className="text-left pr-1">
+                    <p className="text-xs font-extrabold text-[#091e3e]">+85% Usability</p>
                     <p className="text-[10px] text-slate-500">Product Design</p>
                   </div>
                 </motion.button>
 
-                {/* Floating Pill: Bottom Right Dark */}
+                {/* Floating Pill: Bottom Right Dark (Cyan/Emerald Glow) */}
                 <motion.button
                   type="button"
                   onClick={() => jumpToService("digital-marketing")}
                   animate={shouldReduce ? undefined : { y: [0, 5, 0] }}
                   transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.1 }}
-                  className="hidden sm:flex items-center gap-2.5 rounded-2xl bg-[#091e3e] px-4 py-2.5 text-white shadow-xl shadow-[#091e3e]/25 absolute -bottom-8 -right-4 cursor-pointer hover:bg-[#06a3da] transition"
+                  className="hidden sm:flex items-center gap-3 rounded-full bg-gradient-to-r from-[#091e3e] to-[#0c2d5c] px-5 py-2.5 text-white shadow-[0_14px_36px_rgba(6,163,218,0.34)] absolute -bottom-6 -right-4 cursor-pointer hover:brightness-110 transition"
                 >
-                  <span className="h-2 w-2 rounded-full bg-[#10b981] animate-pulse" />
-                  <div className="text-left">
-                    <p className="text-xs font-bold">Campaign is live</p>
-                    <p className="text-[10px] text-slate-300">Digital Marketing &amp; SEO</p>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-400/15 text-[#10b981]">
+                    <TrendingUp className="h-4 w-4" />
+                  </span>
+                  <div className="text-left pr-1">
+                    <p className="text-xs font-extrabold">Campaign is live</p>
+                    <p className="text-[10px] text-slate-300 flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#10b981] animate-pulse" />
+                      Digital Marketing &amp; SEO
+                    </p>
                   </div>
                 </motion.button>
               </motion.div>
