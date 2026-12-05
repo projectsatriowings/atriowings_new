@@ -13,7 +13,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
+  ChevronRight,
   Code2,
   Cpu,
   ExternalLink,
@@ -67,7 +67,9 @@ export default function ServiceDetailClient({
   const shouldReduce = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState("All Services");
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedCapId, setExpandedCapId] = useState<string | null>(null);
+  const [activeCapId, setActiveCapId] = useState<string>(
+    content.capabilities[0]?.id ?? ""
+  );
   const [selectedToolkitCat, setSelectedToolkitCat] = useState("All");
   const [activeProcessStep, setActiveProcessStep] = useState(0);
   const [isProcessPaused, setIsProcessPaused] = useState(false);
@@ -112,6 +114,13 @@ export default function ServiceDetailClient({
     if (selectedToolkitCat === "All") return content.toolkitCategories;
     return content.toolkitCategories.filter((c) => c.id === selectedToolkitCat);
   }, [content.toolkitCategories, selectedToolkitCat]);
+
+  const activeCapIndex = useMemo(() => {
+    const idx = filteredCapabilities.findIndex((c) => c.id === activeCapId);
+    return idx >= 0 ? idx : 0;
+  }, [filteredCapabilities, activeCapId]);
+
+  const activeCap = filteredCapabilities[activeCapIndex] ?? null;
 
   return (
     <motion.div
@@ -413,116 +422,209 @@ export default function ServiceDetailClient({
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-              {filteredCapabilities.map((cap, idx) => {
-                const isOpen = expandedCapId === cap.id;
-                return (
-                  <motion.div
-                    key={cap.id}
-                    layout
-                    initial={shouldReduce ? false : { opacity: 0, y: 20, scale: 0.98 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.45, delay: Math.min(idx * 0.05, 0.3), ease: EASE_OUT }}
-                    whileHover={shouldReduce ? undefined : { y: -5 }}
-                    className={`group rounded-2xl border bg-white p-6 shadow-sm transition-all duration-300 flex flex-col justify-between ${
-                      isOpen
-                        ? "border-[#06a3da] shadow-xl shadow-[#06a3da]/12"
-                        : "border-slate-200 hover:border-[#06a3da]/60 hover:shadow-lg hover:shadow-[#06a3da]/10"
-                    }`}
-                  >
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eef9ff] px-3 py-1 text-[11px] font-extrabold text-[#06a3da]">
-                          <span>{cap.num}</span>
-                          <span>&middot;</span>
-                          <span>{cap.category}</span>
-                        </span>
-                        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-50 text-[#091e3e] transition-all duration-300 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-[#eef9ff] group-hover:text-[#06a3da]">
-                          <Sparkles className="h-4 w-4" />
-                        </span>
-                      </div>
-
-                      <div className="space-y-1.5">
-                        <h3 className="text-lg font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
-                          {cap.title}
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed">{cap.desc}</p>
-                      </div>
-
-                      {/* Compact Deliverable Tags Always Visible */}
-                      {!isOpen && cap.subServices.length > 0 && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pt-1">
-                          {cap.subServices.map((sub) => (
-                            <span
-                              key={sub.name}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-100 bg-slate-50/90 px-2.5 py-1.5 text-[11px] font-semibold text-[#091e3e] transition-colors group-hover:border-[#06a3da]/20 group-hover:bg-[#f8fcff]"
-                            >
-                              <CheckCircle2 className="h-3 w-3 text-[#06a3da] shrink-0" />
-                              <span className="truncate">{sub.name}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.3, ease: EASE_OUT }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pt-3 border-t border-slate-100 space-y-3">
-                              <p className="text-xs text-slate-600 leading-relaxed">{cap.detail}</p>
-                              <div className="space-y-2">
-                                <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                                  Key Deliverables
-                                </p>
-                                {cap.subServices.map((sub) => (
-                                  <div
-                                    key={sub.name}
-                                    className="rounded-xl bg-slate-50 p-2.5 space-y-0.5"
-                                  >
-                                    <p className="text-xs font-bold text-[#091e3e] flex items-center gap-1.5">
-                                      <CheckCircle2 className="h-3.5 w-3.5 text-[#06a3da] shrink-0" />
-                                      {sub.name}
-                                    </p>
-                                    <p className="text-[11px] text-slate-600 pl-5">{sub.desc}</p>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-
-                    <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-3">
-                      <button
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Interactive Capability Index Rail (No Repetitive Card Grid) */}
+              <div className="lg:col-span-5">
+                <div className="rounded-3xl border border-slate-200/80 bg-white/80 backdrop-blur-sm p-2 shadow-sm divide-y divide-slate-100 max-h-[640px] overflow-y-auto">
+                  {filteredCapabilities.map((cap, idx) => {
+                    const isActive = activeCap?.id === cap.id;
+                    return (
+                      <motion.button
+                        key={cap.id}
                         type="button"
-                        onClick={() => setExpandedCapId(isOpen ? null : cap.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#06a3da] hover:underline cursor-pointer"
+                        onClick={() => setActiveCapId(cap.id)}
+                        onMouseEnter={() => setActiveCapId(cap.id)}
+                        initial={shouldReduce ? false : { opacity: 0, x: -12 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, amount: 0.1 }}
+                        transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.25), ease: EASE_OUT }}
+                        className="group relative w-full text-left px-4 py-3.5 rounded-2xl transition-colors flex items-center justify-between gap-3 cursor-pointer"
                       >
-                        {isOpen ? "Close Scope" : "Explore Scope"}
-                        <ChevronDown
-                          className={`h-3.5 w-3.5 transition-transform duration-300 ${
-                            isOpen ? "rotate-180" : ""
+                        {isActive && (
+                          <motion.span
+                            layoutId={`cap-rail-active-${content.slug}`}
+                            transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                            className="absolute inset-0 rounded-2xl bg-gradient-to-r from-[#eef9ff] to-[#f8fcff] border border-[#06a3da]/35 shadow-sm"
+                          />
+                        )}
+                        <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+                          <span
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold transition-all duration-300 ${
+                              isActive
+                                ? "bg-gradient-to-br from-[#06a3da] to-[#0284c7] text-white shadow-md shadow-[#06a3da]/30 scale-105"
+                                : "bg-slate-100 text-[#091e3e] group-hover:bg-[#eef9ff] group-hover:text-[#06a3da]"
+                            }`}
+                          >
+                            {cap.num}
+                          </span>
+                          <div className="min-w-0">
+                            <p
+                              className={`text-sm font-extrabold truncate transition-colors ${
+                                isActive
+                                  ? "text-[#06a3da]"
+                                  : "text-[#091e3e] group-hover:text-[#06a3da]"
+                              }`}
+                            >
+                              {cap.title}
+                            </p>
+                            <p className="text-[11px] font-medium text-slate-500 truncate">
+                              {cap.category} &middot; {cap.short}
+                            </p>
+                          </div>
+                        </div>
+
+                        <ChevronRight
+                          className={`relative z-10 h-4 w-4 shrink-0 transition-transform duration-300 ${
+                            isActive
+                              ? "text-[#06a3da] translate-x-0.5"
+                              : "text-slate-300 group-hover:text-[#06a3da] group-hover:translate-x-1"
                           }`}
                         />
-                      </button>
-                      <Link
-                        href={`/contact?tab=quote&service=${encodeURIComponent(cap.title)}`}
-                        className="inline-flex items-center gap-1 text-xs font-bold text-[#091e3e] hover:text-[#06a3da] transition"
-                      >
-                        Discuss
-                        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                      </motion.button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right Sticky Animated Spotlight Stage */}
+              {activeCap && (
+                <div className="lg:col-span-7 lg:sticky lg:top-24">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeCap.id}
+                      initial={shouldReduce ? false : { opacity: 0, y: 14, scale: 0.99 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={shouldReduce ? undefined : { opacity: 0, y: -10, scale: 0.99 }}
+                      transition={{ duration: 0.32, ease: EASE_OUT }}
+                      className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091e3e] via-[#0c2954] to-[#071936] p-6 sm:p-9 text-white shadow-2xl"
+                    >
+                      {/* Ambient Decorative Orbs */}
+                      <motion.div
+                        animate={
+                          shouldReduce ? undefined : { scale: [1, 1.12, 1], opacity: [0.2, 0.35, 0.2] }
+                        }
+                        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                        className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#06a3da]/30 blur-3xl"
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0 opacity-[0.06]"
+                        style={{
+                          backgroundImage:
+                            "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)",
+                          backgroundSize: "24px 24px",
+                        }}
+                      />
+
+                      <div className="relative space-y-6">
+                        {/* Stage Top Header + Prev/Next */}
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="inline-flex items-center gap-2 rounded-full border border-[#38bdf8]/30 bg-white/10 backdrop-blur-md px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-[#38bdf8]">
+                            <span>
+                              {activeCap.num} / {String(filteredCapabilities.length).padStart(2, "0")}
+                            </span>
+                            <span>&middot;</span>
+                            <span>{activeCap.category}</span>
+                          </div>
+
+                          {filteredCapabilities.length > 1 && (
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                aria-label="Previous capability"
+                                onClick={() => {
+                                  const prevIdx =
+                                    (activeCapIndex - 1 + filteredCapabilities.length) %
+                                    filteredCapabilities.length;
+                                  setActiveCapId(filteredCapabilities[prevIdx].id);
+                                }}
+                                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-[#06a3da] hover:border-[#06a3da] transition cursor-pointer"
+                              >
+                                <ArrowLeft className="h-3.5 w-3.5" />
+                              </button>
+                              <button
+                                type="button"
+                                aria-label="Next capability"
+                                onClick={() => {
+                                  const nextIdx = (activeCapIndex + 1) % filteredCapabilities.length;
+                                  setActiveCapId(filteredCapabilities[nextIdx].id);
+                                }}
+                                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white hover:bg-[#06a3da] hover:border-[#06a3da] transition cursor-pointer"
+                              >
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Title & Narrative */}
+                        <div className="space-y-3">
+                          <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
+                            {activeCap.title}
+                          </h3>
+                          <p className="text-sm sm:text-base font-medium text-[#bae6fd] leading-relaxed">
+                            {activeCap.desc}
+                          </p>
+                          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            {activeCap.detail}
+                          </p>
+                        </div>
+
+                        {/* 2x2 Animated Deliverable Matrix */}
+                        <div className="space-y-2.5">
+                          <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#38bdf8]">
+                            What&apos;s Included &amp; Deliverables
+                          </p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {activeCap.subServices.map((sub, sIdx) => (
+                              <motion.div
+                                key={sub.name}
+                                initial={shouldReduce ? false : { opacity: 0, y: 10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ duration: 0.3, delay: sIdx * 0.06, ease: EASE_OUT }}
+                                className="rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm p-4 hover:border-[#38bdf8]/45 hover:bg-white/[0.1] transition-all space-y-1.5"
+                              >
+                                <p className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                                  <CheckCircle2 className="h-4 w-4 text-[#38bdf8] shrink-0" />
+                                  <span>{sub.name}</span>
+                                </p>
+                                <p className="text-xs text-slate-300 leading-relaxed pl-6">
+                                  {sub.desc}
+                                </p>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Action Bar */}
+                        <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                          <Link
+                            href={`/contact?tab=quote&service=${encodeURIComponent(activeCap.title)}`}
+                            className="inline-flex items-center gap-2 rounded-xl bg-[#06a3da] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#06a3da]/30 transition hover:bg-[#0487b6] hover:-translate-y-0.5"
+                          >
+                            Discuss {activeCap.short}
+                            <ArrowRight className="h-4 w-4" />
+                          </Link>
+
+                          <span className="text-xs font-semibold text-slate-300">
+                            Hover or select any capability on the left
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Bottom Progress Bar */}
+                      <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
+                        <motion.div
+                          className="h-full bg-gradient-to-r from-[#06a3da] to-[#38bdf8]"
+                          animate={{
+                            width: `${((activeCapIndex + 1) / filteredCapabilities.length) * 100}%`,
+                          }}
+                          transition={{ duration: 0.4, ease: EASE_OUT }}
+                        />
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+              )}
             </div>
           )}
         </div>
