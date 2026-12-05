@@ -119,8 +119,6 @@ export default function HomeSections({
     return () => window.clearInterval(timer);
   }, [services.length, isServicesPaused]);
 
-  const featuredProject = projects[0] ?? null;
-  const galleryProjects = projects.slice(1);
   const leadBlog = blogs[0] ?? null;
   const secondaryBlogs = blogs.slice(1);
 
@@ -494,18 +492,21 @@ export default function HomeSections({
         </section>
       )}
 
-      {/* 5. FEATURED PORTFOLIO — Asymmetric Editorial Showcase */}
+      {/* 5. FEATURED PORTFOLIO — Staggered Browser-Framed Editorial Gallery */}
       {projects.length > 0 && (
         <section className="py-20 lg:py-24 bg-white">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <RevealSection className="flex flex-wrap items-end justify-between gap-4 mb-12">
-              <div>
+            <RevealSection className="flex flex-wrap items-end justify-between gap-4 mb-14">
+              <div className="max-w-xl">
                 <span className="inline-flex items-center rounded-full bg-[#eef9ff] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#06a3da]">
                   Featured Work
                 </span>
                 <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#091e3e]">
                   Selected Client Projects
                 </h2>
+                <p className="mt-2 text-slate-600 text-sm sm:text-base">
+                  Real-world digital platforms engineered for performance, clarity, and measurable growth.
+                </p>
               </div>
               <Link
                 href="/portfolio"
@@ -516,100 +517,76 @@ export default function HomeSections({
               </Link>
             </RevealSection>
 
-            {/* Lead Featured Project Banner */}
-            {featuredProject && (
-              <RevealSection className="mb-12 overflow-hidden rounded-3xl bg-[#091e3e] text-white grid grid-cols-1 lg:grid-cols-12 items-stretch shadow-xl">
-                <div className="lg:col-span-7 aspect-[16/10] lg:aspect-auto overflow-hidden bg-slate-900">
-                  <img
-                    src={featuredProject.imageUrl}
-                    alt={featuredProject.title}
-                    className="h-full w-full object-cover transition duration-700 hover:scale-105"
-                  />
-                </div>
-                <div className="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between gap-6">
-                  <div className="space-y-4">
-                    <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
-                      Featured • {featuredProject.category.name}
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold leading-snug">
-                      {featuredProject.title}
-                    </h3>
-                    <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                      {featuredProject.summary}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                    {featuredProject.projectUrl ? (
-                      <a
-                        href={featuredProject.projectUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#38bdf8] hover:text-white transition"
-                      >
-                        Visit Live Project
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    ) : (
-                      <Link
-                        href="/portfolio"
-                        className="inline-flex items-center gap-2 text-sm font-bold text-[#38bdf8] hover:text-white transition"
-                      >
-                        Explore Case Study
-                        <ArrowRight className="h-4 w-4" />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </RevealSection>
-            )}
-
-            {/* Borderless Image-First Gallery for Remaining Projects */}
-            {galleryProjects.length > 0 && (
-              <StaggerGrid
-                className={`grid grid-cols-1 gap-x-8 gap-y-10 ${
-                  galleryProjects.length === 2
-                    ? "md:grid-cols-2"
-                    : "md:grid-cols-2 lg:grid-cols-3"
-                }`}
-              >
-                {galleryProjects.map((project) => (
-                  <StaggerCard key={project.id} className="group space-y-3.5">
-                    <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-slate-100">
-                      <img
-                        src={project.imageUrl}
-                        alt={project.title}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div className="space-y-1.5 px-0.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#06a3da]">
+            <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12 items-start">
+              {projects.slice(0, 4).map((project, index) => {
+                const num = String(index + 1).padStart(2, "0");
+                return (
+                  <StaggerCard
+                    key={project.id}
+                    className={`group ${index % 2 === 1 ? "md:mt-10" : ""}`}
+                  >
+                    {/* Browser-framed preview */}
+                    <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-100 shadow-sm transition duration-300 group-hover:shadow-xl group-hover:border-[#06a3da]/40">
+                      <div className="flex h-8 items-center justify-between border-b border-slate-200/80 bg-slate-50 px-3.5">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                        </div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#06a3da]">
                           {project.category.name}
                         </span>
-                        {project.projectUrl && (
-                          <a
-                            href={project.projectUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-slate-400 hover:text-[#06a3da] transition"
-                            aria-label={`Open ${project.title}`}
-                          >
-                            <ArrowUpRight className="h-4 w-4" />
-                          </a>
-                        )}
                       </div>
-                      <h3 className="text-lg font-bold text-[#091e3e] group-hover:text-[#06a3da] transition">
-                        {project.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
-                        {project.summary}
-                      </p>
+                      <div className="aspect-[16/10] overflow-hidden bg-slate-200">
+                        <img
+                          src={project.imageUrl}
+                          alt={project.title}
+                          className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Clean unboxed editorial caption */}
+                    <div className="mt-4 flex items-start justify-between gap-4 px-0.5">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="font-display text-xs font-extrabold tracking-widest text-slate-400">
+                            {num}
+                          </span>
+                          <h3 className="text-xl font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition">
+                            {project.title}
+                          </h3>
+                        </div>
+                        <p className="text-sm text-slate-600 line-clamp-2 leading-relaxed">
+                          {project.summary}
+                        </p>
+                      </div>
+
+                      {project.projectUrl ? (
+                        <a
+                          href={project.projectUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#091e3e] transition group-hover:border-[#06a3da] group-hover:bg-[#06a3da] group-hover:text-white"
+                          aria-label={`Visit ${project.title}`}
+                        >
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
+                      ) : (
+                        <Link
+                          href="/portfolio"
+                          className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#091e3e] transition group-hover:border-[#06a3da] group-hover:bg-[#06a3da] group-hover:text-white"
+                          aria-label={`View ${project.title}`}
+                        >
+                          <ArrowRight className="h-4 w-4" />
+                        </Link>
+                      )}
                     </div>
                   </StaggerCard>
-                ))}
-              </StaggerGrid>
-            )}
+                );
+              })}
+            </StaggerGrid>
           </div>
         </section>
       )}

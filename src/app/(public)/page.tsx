@@ -23,7 +23,7 @@ export default async function HomePage() {
     prisma.portfolioProject.findMany({
       where: { isPublished: true, isFeatured: true },
       orderBy: { displayOrder: "asc" },
-      take: 6,
+      take: 4,
       include: { category: { select: { name: true } } },
     }),
     prisma.client.findMany({
