@@ -114,7 +114,7 @@ export default function VideoCarouselDeck({
       <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 mx-auto h-80 w-full max-w-2xl rounded-full bg-gradient-to-r from-[#06a3da]/15 via-[#38bdf8]/20 to-[#091e3e]/10 blur-3xl" />
 
       {/* 3D Fanned Card Deck Stage */}
-      <div className="relative mx-auto h-[460px] sm:h-[520px] w-full max-w-5xl overflow-visible flex items-center justify-center">
+      <div className="relative mx-auto h-[420px] sm:h-[460px] w-full max-w-5xl overflow-visible flex items-center justify-center">
         {videos.map((video, idx) => {
           const offset = getOffset(idx);
           const abs = Math.abs(offset);
@@ -123,14 +123,15 @@ export default function VideoCarouselDeck({
 
           if (!isVisible) return null;
 
-          const stepX = isCompact ? 84 : 185;
+          const isPortrait = video.orientation === "portrait";
+          const stepX = isCompact ? 76 : 195;
           const translateX =
             offset === 0
               ? 0
-              : Math.sign(offset) * (abs === 1 ? stepX : stepX * 1.78);
+              : Math.sign(offset) * (abs === 1 ? stepX : stepX * 1.72);
           const scale = isCenter ? 1 : abs === 1 ? (isCompact ? 0.84 : 0.86) : 0.72;
-          const rotateZ = isCenter ? 0 : offset * (isCompact ? 3.5 : 4.5);
-          const translateY = isCenter ? 0 : abs === 1 ? 14 : 28;
+          const rotateZ = isCenter ? 0 : offset * (isCompact ? 3.5 : 4.2);
+          const translateY = isCenter ? 0 : abs === 1 ? 12 : 24;
           const opacity = isCenter ? 1 : abs === 1 ? 0.94 : 0.72;
           const zIndex = 30 - abs * 10;
 
@@ -157,14 +158,20 @@ export default function VideoCarouselDeck({
                 }
               }}
               title={isCenter ? video.title : `Rotate to: ${video.title}`}
-              className={`absolute w-[250px] sm:w-[300px] rounded-[26px] border-4 border-white bg-white p-2.5 pb-4 shadow-2xl transition-shadow ${
+              className={`absolute rounded-[26px] border-4 border-white bg-white p-2.5 pb-4 shadow-2xl transition-shadow ${
+                isPortrait ? "w-[225px] sm:w-[270px]" : "w-[285px] sm:w-[440px]"
+              } ${
                 isCenter
                   ? "shadow-[#091e3e]/20 ring-1 ring-[#06a3da]/25"
                   : "cursor-pointer shadow-slate-900/15 hover:brightness-105"
               }`}
             >
               {/* Video Frame */}
-              <div className="relative aspect-[9/12] overflow-hidden rounded-2xl bg-[#091e3e]">
+              <div
+                className={`relative overflow-hidden rounded-2xl bg-slate-950 ${
+                  isPortrait ? "aspect-[9/14]" : "aspect-[16/10]"
+                }`}
+              >
                 <video
                   ref={(el) => {
                     videoRefs.current[idx] = el;
@@ -182,7 +189,7 @@ export default function VideoCarouselDeck({
                       togglePlayActive();
                     }
                   }}
-                  className="h-full w-full object-contain bg-[#091e3e]"
+                  className="h-full w-full object-cover"
                 />
 
                 {/* Top Badge on Active Card */}

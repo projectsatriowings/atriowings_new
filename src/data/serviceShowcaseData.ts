@@ -58,6 +58,7 @@ export interface VideoShowcaseItem {
   title: string;
   format: string;
   category: string;
+  orientation: "landscape" | "portrait";
   description: string;
   src: string;
 }
@@ -207,19 +208,21 @@ export const VIDEO_ADS_SHOWCASE: VideoShowcaseItem[] = [
   {
     id: "video-1",
     title: "Brand Launch Promo Reel",
-    format: "Instagram • Reel • 9:16",
-    category: "Reels",
+    format: "Brand Story • Commercial",
+    category: "Commercial",
+    orientation: "landscape",
     description:
-      "Fast-paced, hook-driven vertical commercial reel engineered to stop the scroll in the first three seconds.",
+      "Fast-paced commercial brand story engineered to capture attention in the first three seconds.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.25 PM.mp4"),
   },
   {
     id: "video-2",
-    title: "High-Converting Product Ad",
-    format: "Product Launch • Commercial Ad",
-    category: "Ads",
+    title: "High-Converting Product Reel",
+    format: "Instagram • Reel • 9:16",
+    category: "Reels",
+    orientation: "portrait",
     description:
-      "Conversion-focused product showcase with crisp transitions, visual highlights, and clear call-to-action end cards.",
+      "Vertical hook-driven product showcase tailored for Instagram Reels and YouTube Shorts.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.25 PM (1).mp4"),
   },
   {
@@ -227,24 +230,27 @@ export const VIDEO_ADS_SHOWCASE: VideoShowcaseItem[] = [
     title: "Commercial Brand Story",
     format: "Brand Awareness • Motion Edit",
     category: "Commercial",
+    orientation: "landscape",
     description:
-      "Structured brand story edit combining kinetic typography, balanced color grading, and engaging sound design.",
+      "Structured brand story edit combining crisp framing, balanced color grading, and engaging pacing.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.25 PM (2).mp4"),
   },
   {
     id: "video-4",
     title: "Campaign Hook & Offer Cut",
-    format: "Short-Form • Reels & Shorts",
-    category: "Reels",
+    format: "Performance Ad • 16:9",
+    category: "Ads",
+    orientation: "landscape",
     description:
-      "Dynamic social media ad cut tailored for Meta Reels and YouTube Shorts with sound-off caption readability.",
+      "Dynamic social media ad cut tailored for high retention and clear offer communication.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.26 PM.mp4"),
   },
   {
     id: "video-5",
     title: "Digital Service Highlight",
     format: "Commercial • Multi-Format",
-    category: "Commercial",
+    category: "Reels",
+    orientation: "landscape",
     description:
       "Crisp promotional video highlighting product and service value propositions with custom motion overlays.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.26 PM (1).mp4"),
@@ -254,6 +260,7 @@ export const VIDEO_ADS_SHOWCASE: VideoShowcaseItem[] = [
     title: "Performance Paid Ad Creative",
     format: "Paid Campaigns • Social Ad",
     category: "Ads",
+    orientation: "landscape",
     description:
       "Performance ad creative built to increase click-through rates and strengthen campaign recall across feeds.",
     src: encodeURI("/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.26 PM (2).mp4"),

@@ -245,7 +245,7 @@ export default function ServiceDetailClient({
                       muted
                       loop
                       playsInline
-                      className="h-full w-full object-contain bg-[#091e3e]"
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <img
