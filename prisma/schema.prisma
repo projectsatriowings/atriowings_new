@@ -1,0 +1,349 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ApplicationStatus {
+  NEW
+  UNDER_REVIEW
+  SHORTLISTED
+  INTERVIEW
+  SELECTED
+  REJECTED
+  ARCHIVED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  IN_PROGRESS
+  CONVERTED
+  CLOSED
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String         @id @default(cuid())
+  email        String         @unique
+  name         String
+  passwordHash String
+  isActive     Boolean        @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  sessions     AdminSession[]
+  auditLogs    AuditLog[]
+  appNotes     ApplicationNote[]
+}
+
+model AdminSession {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  adminId   String
+  admin     AdminUser @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  userAgent String?
+  ipAddress String?
+  createdAt DateTime  @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+model AuditLog {
+  id         String     @id @default(cuid())
+  adminId    String?
+  admin      AdminUser? @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime   @default(now())
+
+  @@index([adminId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model SiteSettings {
+  id                    String   @id @default("default")
+  companyName           String   @default("Atriowings Technologies")
+  tagline               String   @default("Web Development, Digital Marketing & Product Services")
+  email                 String   @default("info@atriowings.in")
+  phone                 String   @default("+91 8825948859")
+  address               String   @default("No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil Nadu 600080.")
+  workingHours          String   @default("Mon - Sat: 9:00 AM - 7:00 PM")
+  twitterUrl            String?  @default("https://x.com/atriowings")
+  facebookUrl           String?  @default("https://www.facebook.com/share/1EFt4L3q4p/")
+  linkedinUrl           String?  @default("https://www.linkedin.com/posts/atriowings_atriowings-atriowingstechnologies-business-activity-6910483218567741440-4G05/")
+  instagramUrl          String?  @default("https://www.instagram.com/atriowings.technologies/")
+  footerDescription     String   @default("We are proud to offer a wide range of web development and digital marketing services to build brand recognition and ultimately serve your customers well.")
+  defaultSeoTitle       String   @default("Atriowings Technologies | Web Development & Digital Marketing")
+  defaultSeoDescription String   @default("Atriowings Technologies delivers expert web development, SEO, and digital marketing services to help your business grow.")
+  defaultOgImage        String?  @default("/img/og-image.png")
+  updatedAt             DateTime @updatedAt
+}
+
+model PageContent {
+  id          String   @id @default(cuid())
+  pageKey     String
+  sectionKey  String
+  title       String
+  subtitle    String?
+  body        String?
+  ctaLabel    String?
+  ctaHref     String?
+  imageUrl    String?
+  isPublished Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+
+  @@unique([pageKey, sectionKey])
+  @@index([pageKey])
+}
+
+model Service {
+  id             String           @id @default(cuid())
+  slug           String           @unique
+  title          String
+  eyebrow        String
+  shortDesc      String
+  detailedDesc   String
+  imageUrl       String?
+  metricValue    String?
+  metricLabel    String?
+  ctaLabel       String           @default("Request a Quote")
+  ctaHref        String           @default("/contact?tab=quote")
+  displayOrder   Int              @default(0)
+  isPublished    Boolean          @default(true)
+  isFeatured     Boolean          @default(false)
+  seoTitle       String?
+  seoDescription String?
+  tools          String[]         @default([])
+  workflowSteps  Json?
+  outcomes       Json?
+  faqs           Json?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  features       ServiceFeature[]
+
+  @@index([isPublished, displayOrder])
+}
+
+model ServiceFeature {
+  id           String  @id @default(cuid())
+  serviceId    String
+  service      Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  icon         String  @default("Sparkles")
+  title        String
+  description  String
+  displayOrder Int     @default(0)
+
+  @@index([serviceId])
+}
+
+model PortfolioCategory {
+  id           String             @id @default(cuid())
+  name         String
+  slug         String             @unique
+  displayOrder Int                @default(0)
+  projects     PortfolioProject[]
+}
+
+model PortfolioProject {
+  id           String            @id @default(cuid())
+  title        String
+  slug         String            @unique
+  summary      String
+  description  String?
+  categoryId   String
+  category     PortfolioCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  imageUrl     String
+  projectUrl   String?
+  clientName   String?
+  displayOrder Int               @default(0)
+  isPublished  Boolean           @default(true)
+  isFeatured   Boolean           @default(false)
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([isPublished, displayOrder])
+  @@index([categoryId])
+}
+
+model Client {
+  id           String   @id @default(cuid())
+  name         String
+  logoUrl      String
+  websiteUrl   String?
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+}
+
+model BlogCategory {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String?
+  posts       BlogPost[]
+}
+
+model BlogTag {
+  id    String     @id @default(cuid())
+  name  String
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  title          String
+  slug           String        @unique
+  excerpt        String
+  content        String
+  coverImage     String?
+  authorName     String        @default("Atriowings Editorial Team")
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags           BlogTag[]
+  status         PublishStatus @default(DRAFT)
+  isFeatured     Boolean       @default(false)
+  publishedAt    DateTime?
+  seoTitle       String?
+  seoDescription String?
+  ogImage        String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+  @@index([categoryId])
+}
+
+model JobOpening {
+  id               String              @id @default(cuid())
+  title            String
+  slug             String              @unique
+  department       String
+  location         String              @default("Chennai, India")
+  employmentType   String              @default("Full Time")
+  experience       String
+  summary          String
+  description      String
+  responsibilities String[]            @default([])
+  requirements     String[]            @default([])
+  benefits         String[]            @default([])
+  skills           String[]            @default([])
+  closingDate      DateTime?
+  isPublished      Boolean             @default(true)
+  displayOrder     Int                 @default(0)
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+  applications     CareerApplication[]
+
+  @@index([isPublished, displayOrder])
+}
+
+model CareerApplication {
+  id             String            @id @default(cuid())
+  jobId          String
+  job            JobOpening        @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  fullName       String
+  email          String
+  phone          String
+  experience     String
+  linkedinUrl    String?
+  portfolioUrl   String?
+  coverLetter    String
+  resumeKey      String
+  resumeFilename String
+  resumeMimeType String
+  resumeSize     Int
+  status         ApplicationStatus @default(NEW)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  notes          ApplicationNote[]
+
+  @@index([jobId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model ApplicationNote {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   CareerApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  adminId       String?
+  admin         AdminUser?        @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  note          String
+  createdAt     DateTime          @default(now())
+
+  @@index([applicationId])
+}
+
+model ContactEnquiry {
+  id            String        @id @default(cuid())
+  name          String
+  email         String
+  phone         String
+  companyName   String?
+  subject       String
+  message       String
+  status        EnquiryStatus @default(NEW)
+  isRead        Boolean       @default(false)
+  internalNotes String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model QuoteRequest {
+  id            String        @id @default(cuid())
+  name          String
+  email         String
+  phone         String?
+  companyName   String?
+  service       String
+  budget        String?
+  timeline      String?
+  message       String
+  status        EnquiryStatus @default(NEW)
+  isRead        Boolean       @default(false)
+  internalNotes String?
+  followUpDate  DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  filename   String
+  storageKey String   @unique
+  url        String
+  mimeType   String
+  size       Int
+  category   String   @default("general")
+  altText    String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([category])
+  @@index([createdAt])
+}
