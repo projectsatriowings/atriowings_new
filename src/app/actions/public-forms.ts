@@ -79,12 +79,21 @@ export async function submitContactAction(
     },
   });
 
-  await sendNotificationEmail({
-    to: getAdminNotificationRecipient(),
-    subject: `New Contact Enquiry: ${enquiry.subject}`,
-    text: `From: ${enquiry.name} (${enquiry.email}, ${enquiry.phone})\n\n${enquiry.message}`,
-    html: `<p><strong>From:</strong> ${escapeHtml(enquiry.name)} (${escapeHtml(enquiry.email)}, ${escapeHtml(enquiry.phone)})</p><p><strong>Subject:</strong> ${escapeHtml(enquiry.subject)}</p><p>${escapeHtml(enquiry.message)}</p>`,
-  });
+  await Promise.allSettled([
+    sendNotificationEmail({
+      to: getAdminNotificationRecipient(),
+      replyTo: enquiry.email,
+      subject: `New Contact Enquiry: ${enquiry.subject}`,
+      text: `From: ${enquiry.name} (${enquiry.email}, ${enquiry.phone})\n\n${enquiry.message}`,
+      html: `<p><strong>From:</strong> ${escapeHtml(enquiry.name)} (${escapeHtml(enquiry.email)}, ${escapeHtml(enquiry.phone)})</p><p><strong>Subject:</strong> ${escapeHtml(enquiry.subject)}</p><p>${escapeHtml(enquiry.message)}</p>`,
+    }),
+    sendNotificationEmail({
+      to: enquiry.email,
+      subject: "We received your message — Atriowings Technologies",
+      text: `Hi ${enquiry.name},\n\nThank you for contacting Atriowings Technologies regarding "${enquiry.subject}". Our team will review your message and get back to you shortly.\n\nBest regards,\nAtriowings Technologies\n+91 8825948859 | info@atriowings.in`,
+      html: `<p>Hi ${escapeHtml(enquiry.name)},</p><p>Thank you for contacting <strong>Atriowings Technologies</strong> regarding <em>${escapeHtml(enquiry.subject)}</em>. Our team has received your message and will get back to you shortly.</p><p>Best regards,<br/>Atriowings Technologies<br/>+91 8825948859 | info@atriowings.in</p>`,
+    }),
+  ]);
 
   return {
     success: true,
@@ -140,12 +149,21 @@ export async function submitQuoteAction(
     },
   });
 
-  await sendNotificationEmail({
-    to: getAdminNotificationRecipient(),
-    subject: `New Quote Request: ${quote.service}`,
-    text: `From: ${quote.name} (${quote.email})\nService: ${quote.service}\n\n${quote.message}`,
-    html: `<p><strong>From:</strong> ${escapeHtml(quote.name)} (${escapeHtml(quote.email)})</p><p><strong>Service:</strong> ${escapeHtml(quote.service)}</p><p>${escapeHtml(quote.message)}</p>`,
-  });
+  await Promise.allSettled([
+    sendNotificationEmail({
+      to: getAdminNotificationRecipient(),
+      replyTo: quote.email,
+      subject: `New Quote Request: ${quote.service}`,
+      text: `From: ${quote.name} (${quote.email})\nService: ${quote.service}\n\n${quote.message}`,
+      html: `<p><strong>From:</strong> ${escapeHtml(quote.name)} (${escapeHtml(quote.email)})</p><p><strong>Service:</strong> ${escapeHtml(quote.service)}</p><p>${escapeHtml(quote.message)}</p>`,
+    }),
+    sendNotificationEmail({
+      to: quote.email,
+      subject: `Quote Request Received (${quote.service}) — Atriowings Technologies`,
+      text: `Hi ${quote.name},\n\nThank you for requesting a quotation for ${quote.service} from Atriowings Technologies. Our team is reviewing your requirements and will reach out with next steps.\n\nBest regards,\nAtriowings Technologies\n+91 8825948859 | info@atriowings.in`,
+      html: `<p>Hi ${escapeHtml(quote.name)},</p><p>Thank you for requesting a quotation for <strong>${escapeHtml(quote.service)}</strong> from <strong>Atriowings Technologies</strong>. Our team is reviewing your requirements and will reach out shortly.</p><p>Best regards,<br/>Atriowings Technologies<br/>+91 8825948859 | info@atriowings.in</p>`,
+    }),
+  ]);
 
   return {
     success: true,
@@ -228,12 +246,21 @@ export async function submitCareerApplicationAction(
     },
   });
 
-  await sendNotificationEmail({
-    to: getAdminNotificationRecipient(),
-    subject: `New Career Application: ${job.title} — ${parsed.data.fullName}`,
-    text: `Applicant: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone})\nRole: ${job.title}\nExperience: ${parsed.data.experience}`,
-    html: `<p><strong>Applicant:</strong> ${escapeHtml(parsed.data.fullName)} (${escapeHtml(parsed.data.email)})</p><p><strong>Role:</strong> ${escapeHtml(job.title)}</p><p><strong>Experience:</strong> ${escapeHtml(parsed.data.experience)}</p>`,
-  });
+  await Promise.allSettled([
+    sendNotificationEmail({
+      to: getAdminNotificationRecipient(),
+      replyTo: parsed.data.email,
+      subject: `New Career Application: ${job.title} — ${parsed.data.fullName}`,
+      text: `Applicant: ${parsed.data.fullName} (${parsed.data.email}, ${parsed.data.phone})\nRole: ${job.title}\nExperience: ${parsed.data.experience}`,
+      html: `<p><strong>Applicant:</strong> ${escapeHtml(parsed.data.fullName)} (${escapeHtml(parsed.data.email)}, ${escapeHtml(parsed.data.phone)})</p><p><strong>Role:</strong> ${escapeHtml(job.title)}</p><p><strong>Experience:</strong> ${escapeHtml(parsed.data.experience)}</p>`,
+    }),
+    sendNotificationEmail({
+      to: parsed.data.email,
+      subject: `Application Received: ${job.title} — Atriowings Technologies`,
+      text: `Hi ${parsed.data.fullName},\n\nThank you for applying for the ${job.title} position at Atriowings Technologies. We have received your application and resume, and our hiring team will review your profile shortly.\n\nBest regards,\nAtriowings Technologies Careers`,
+      html: `<p>Hi ${escapeHtml(parsed.data.fullName)},</p><p>Thank you for applying for the <strong>${escapeHtml(job.title)}</strong> position at <strong>Atriowings Technologies</strong>. We have received your application and resume, and our hiring team will review your profile shortly.</p><p>Best regards,<br/>Atriowings Technologies Careers</p>`,
+    }),
+  ]);
 
   return {
     success: true,

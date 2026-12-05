@@ -123,7 +123,11 @@ export default function BlogListingClient({
           No articles match your search criteria.
         </div>
       ) : (
-        <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerGrid
+          key={`${selectedCat}:${search.trim().toLowerCase()}`}
+          animateOnMount
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
           {filtered.map((post) => (
             <StaggerCard
               key={post.id}

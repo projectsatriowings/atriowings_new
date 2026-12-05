@@ -64,9 +64,11 @@ export function RevealSection({
 export function StaggerGrid({
   children,
   className = "",
+  animateOnMount = false,
 }: {
   children: React.ReactNode;
   className?: string;
+  animateOnMount?: boolean;
 }) {
   const shouldReduce = useReducedMotion();
 
@@ -77,13 +79,14 @@ export function StaggerGrid({
   return (
     <motion.div
       initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      {...(animateOnMount
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport: { once: true, amount: 0.1 } })}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.08,
+            staggerChildren: 0.06,
           },
         },
       }}

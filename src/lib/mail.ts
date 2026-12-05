@@ -5,6 +5,7 @@ interface EmailPayload {
   subject: string;
   html: string;
   text: string;
+  replyTo?: string;
 }
 
 function getTransporter() {
@@ -34,8 +35,9 @@ export async function sendNotificationEmail(payload: EmailPayload): Promise<bool
 
   try {
     await transporter.sendMail({
-      from: process.env.EMAIL_FROM || "Atriowings Technologies <no-reply@atriowings.in>",
+      from: process.env.EMAIL_FROM || "Atriowings Technologies <info@atriowings.in>",
       to: payload.to,
+      replyTo: payload.replyTo,
       subject: payload.subject,
       html: payload.html,
       text: payload.text,

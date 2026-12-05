@@ -67,11 +67,19 @@ export default function AdminShell({
     <div className="flex h-full flex-col bg-[#091e3e] text-white">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-4">
         <Link href="/admin" className="flex items-center gap-2.5 overflow-hidden">
-          <img
-            src="/img/atriowings white logo.webp"
-            alt="Atriowings Technologies"
-            className={collapsed && !isMobile ? "h-7 w-7 object-cover object-left" : "h-8 w-auto object-contain"}
-          />
+          {collapsed && !isMobile ? (
+            <img
+              src="/favicon.png"
+              alt="Atriowings Technologies"
+              className="h-8 w-8 object-contain"
+            />
+          ) : (
+            <img
+              src="/img/brand-logo-white.png"
+              alt="Atriowings Technologies"
+              className="h-9 w-auto object-contain"
+            />
+          )}
         </Link>
         {!isMobile && (
           <button
