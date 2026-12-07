@@ -133,7 +133,7 @@ async function main() {
         "Fast, responsive and scalable websites designed to turn visitors into customers and fuel business growth.",
       detailedDesc:
         "In today's digital landscape, your website is the primary touchpoint for clients across the globe. At Atriowings Technologies, we design and develop custom web solutions that go beyond visual elegance. We prioritize loading speeds, accessibility, and robust security frameworks.\n\nWhether you require a corporate portfolio, a heavy-traffic dynamic web application, or a multi-vendor e-commerce store, our engineering team implements clean, modular React and Next.js structures that scale seamlessly as your customer base expands.",
-      imageUrl: "/img/Services/webdesiging1.webp",
+      imageUrl: "/img/Services/web-development-3d.png",
       metricValue: "99+ Performance",
       metricLabel: "Typical Google PageSpeed target score for launched platforms.",
       displayOrder: 1,
@@ -186,7 +186,7 @@ async function main() {
         "Result-driven digital marketing campaigns combining SEO, content writing, paid ads, and social media funnels to scale your brand presence.",
       detailedDesc:
         "In a highly competitive digital market, getting eyes on your platform is only half the battle. Atriowings Technologies focuses on conversion rate optimization (CRO), organic search growth, and direct customer acquisition through custom marketing funnels tailored to your industry metrics.\n\nWe combine technical and on-page SEO, human-written blog articles and high-converting landing page copy, Google Search Console audits, and optimized Google and Meta ad campaigns to turn casual impressions into qualified sales opportunities.",
-      imageUrl: "/img/Services/digitalmarketservice.webp",
+      imageUrl: "/img/Services/digital-marketing-3d.png",
       metricValue: "5.8x ROI Target",
       metricLabel: "Typical return on ad spend and organic growth targeted on optimized campaign systems.",
       displayOrder: 2,
@@ -244,7 +244,7 @@ async function main() {
         "Stunning user interfaces and deeply researched user experiences designed to align with user needs and simplify system controls.",
       detailedDesc:
         "Great design is not just how a system looks, but how effortlessly it operates. Atriowings Technologies designs digital interfaces that make complex data structures feel natural and pleasant to navigate.\n\nWe map out custom user journeys, construct atomic design libraries, and deliver high-fidelity interactive Figma prototypes that validate visual ideas prior to starting backend engineering.",
-      imageUrl: "/img/Services/product2.webp",
+      imageUrl: "/img/Services/product-development-3d.png",
       metricValue: "+85% Usability",
       metricLabel: "Typical improvement in task completion clarity for optimized layouts.",
       displayOrder: 3,
@@ -293,7 +293,7 @@ async function main() {
         "High-impact video ads, promotional reels, and corporate motion graphics designed to capture attention in the first three seconds.",
       detailedDesc:
         "Video is the most consumed format across the web. Atriowings Technologies creates professional video ads, corporate explainers, and engaging social reels that highlight your product values instantly.\n\nWe structure the edits, apply professional color grading, mix precise sound effects, and design custom motion graphic overlays to deliver high-converting social campaigns.",
-      imageUrl: "/img/Services/video-ads3-opt.webp",
+      imageUrl: "/img/Services/video-ads-3d.png",
       metricValue: "3x Engagement",
       metricLabel: "Typical lift in click-through rates with optimized motion assets.",
       displayOrder: 4,

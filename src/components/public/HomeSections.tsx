@@ -10,7 +10,9 @@ import {
   CheckCircle2,
   Code2,
   Layers,
+  Megaphone,
   PenTool,
+  ShieldCheck,
   Sparkles,
   TrendingUp,
   Video,
@@ -73,6 +75,8 @@ const SERVICE_ICONS: Record<string, typeof Code2> = {
   "digital-marketing": TrendingUp,
   "product-design": PenTool,
   "video-ads": Video,
+  "content-writing": Megaphone,
+  consultation: ShieldCheck,
 };
 
 function formatShortDate(iso: string | null): string | null {
@@ -135,7 +139,7 @@ export default function HomeSections({
           />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-20 lg:pt-36 lg:pb-28">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <motion.div
@@ -341,43 +345,20 @@ export default function HomeSections({
                 </RevealSection>
 
                 {activeService && (
-                  <div className="hidden lg:block overflow-hidden rounded-3xl bg-[#091e3e] text-white shadow-xl">
-                    <div className="relative aspect-[16/10] overflow-hidden bg-[#0d274d]">
+                  <div className="hidden lg:block pt-2">
+                    <div className="aspect-[16/10] flex items-center justify-center">
                       <AnimatePresence mode="wait">
                         <motion.img
                           key={activeService.id}
-                          src={activeService.imageUrl || "/img/Services/webdesiging1.webp"}
+                          src={activeService.imageUrl || "/img/Services/web-development-3d.png"}
                           alt={activeService.eyebrow}
-                          initial={{ opacity: 0, scale: 1.04 }}
+                          initial={{ opacity: 0, scale: 0.96 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0 }}
-                          transition={{ duration: 0.35 }}
-                          className="h-full w-full object-cover"
+                          transition={{ duration: 0.3 }}
+                          className="max-h-full w-full object-contain drop-shadow-[0_14px_28px_rgba(9,30,62,0.12)]"
                         />
                       </AnimatePresence>
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e] via-[#091e3e]/25 to-transparent" />
-                      {activeService.metricValue && (
-                        <span className="absolute top-4 right-4 rounded-full bg-emerald-500/90 backdrop-blur-sm px-3 py-1 text-xs font-bold text-white shadow">
-                          {activeService.metricValue}
-                        </span>
-                      )}
-                    </div>
-                    <div className="p-6 flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-xs font-bold uppercase tracking-wider text-[#38bdf8]">
-                          Selected Capability
-                        </p>
-                        <p className="text-lg font-extrabold text-white mt-0.5">
-                          {activeService.eyebrow}
-                        </p>
-                      </div>
-                      <Link
-                        href={`/services/${activeService.slug}`}
-                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#06a3da] text-white transition hover:bg-[#38bdf8] hover:text-[#091e3e]"
-                        aria-label={`Explore ${activeService.eyebrow}`}
-                      >
-                        <ArrowUpRight className="h-5 w-5" />
-                      </Link>
                     </div>
                   </div>
                 )}
@@ -409,15 +390,13 @@ export default function HomeSections({
                       key={service.id}
                       onMouseEnter={() => setActiveServiceIdx(index)}
                       onFocus={() => setActiveServiceIdx(index)}
-                      className={`group relative py-7 px-4 sm:px-6 transition-colors duration-200 ${
-                        isActive ? "bg-white/90" : "hover:bg-white/60"
-                      }`}
+                      className={`group relative py-7 px-4 sm:px-6 transition-colors duration-200 ${isActive ? "bg-white/90" : "hover:bg-white/60"
+                        }`}
                     >
                       {/* Left accent bar with auto-advance progress */}
                       <span
-                        className={`absolute left-0 top-0 bottom-0 w-1 transition-opacity duration-200 ${
-                          isActive ? "bg-[#06a3da]/20 opacity-100" : "bg-transparent opacity-0"
-                        }`}
+                        className={`absolute left-0 top-0 bottom-0 w-1 transition-opacity duration-200 ${isActive ? "bg-[#06a3da]/20 opacity-100" : "bg-transparent opacity-0"
+                          }`}
                       />
                       {isActive && (
                         <motion.span
@@ -435,18 +414,16 @@ export default function HomeSections({
                       <div className="flex flex-col sm:flex-row sm:items-start gap-5">
                         <div className="flex items-center gap-4 shrink-0">
                           <span
-                            className={`font-display text-sm font-extrabold tracking-widest transition-colors ${
-                              isActive ? "text-[#06a3da]" : "text-slate-400"
-                            }`}
+                            className={`font-display text-sm font-extrabold tracking-widest transition-colors ${isActive ? "text-[#06a3da]" : "text-slate-400"
+                              }`}
                           >
                             {num}
                           </span>
                           <div
-                            className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${
-                              isActive
-                                ? "bg-[#06a3da] text-white shadow-md shadow-[#06a3da]/25"
-                                : "bg-white text-[#06a3da] border border-slate-200/80"
-                            }`}
+                            className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${isActive
+                              ? "bg-[#06a3da] text-white shadow-md shadow-[#06a3da]/25"
+                              : "bg-white text-[#06a3da] border border-slate-200/80"
+                              }`}
                           >
                             <Icon className="h-5 w-5" />
                           </div>
@@ -615,9 +592,8 @@ export default function HomeSections({
               {/* Lead Article */}
               {leadBlog && (
                 <RevealSection
-                  className={`${
-                    secondaryBlogs.length > 0 ? "lg:col-span-6" : "lg:col-span-12"
-                  } group space-y-4`}
+                  className={`${secondaryBlogs.length > 0 ? "lg:col-span-6" : "lg:col-span-12"
+                    } group space-y-4`}
                 >
                   <Link
                     href={`/blogs/${leadBlog.slug}`}
