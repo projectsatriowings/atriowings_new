@@ -55,6 +55,13 @@ const HERO_ICONS: Record<string, typeof Code2> = {
   "product-design": PenTool,
 };
 
+const HERO_BG_IMAGES: Record<string, string> = {
+  "digital-marketing": "/img/Services/hero-bg-digital-marketing.jpg",
+  "video-ads": "/img/Services/hero-bg-video-ads.jpg",
+  "product-design": "/img/Services/hero-bg-product-design.jpg",
+  "web-developing": "/img/Services/hero-bg-web-developing.jpg",
+};
+
 export default function ServiceDetailClient({
   content,
   serviceEyebrow,
@@ -90,6 +97,7 @@ export default function ServiceDetailClient({
   const lineWidth = useTransform(processProgress, [0, 1], ["0%", "100%"]);
 
   const HeroIcon = HERO_ICONS[content.slug] ?? Layers;
+  const heroBgImage = HERO_BG_IMAGES[content.slug] || content.heroVisualImage;
 
   const filteredCapabilities = useMemo(() => {
     return content.capabilities.filter((cap) => {
@@ -129,23 +137,21 @@ export default function ServiceDetailClient({
       transition={{ duration: 0.35, ease: EASE_OUT }}
     >
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#091e3e] via-[#0c2752] to-[#071834] text-white py-20 lg:py-24">
+      <section className="relative overflow-hidden bg-[#06142b] text-white pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28">
+        {/* Lightly Blurred Photo Background + Directional Navy Overlay */}
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <img
+            src={heroBgImage}
+            alt=""
+            className="h-full w-full object-cover object-center scale-[1.02] blur-[1.5px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#06142b]/88 via-[#091e3e]/62 to-[#06142b]/20" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#06142b]/35 via-transparent to-[#06142b]/45" />
+        </div>
         <motion.div
-          animate={shouldReduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.22, 0.35, 0.22] }}
+          animate={shouldReduce ? undefined : { scale: [1, 1.08, 1], opacity: [0.16, 0.26, 0.16] }}
           transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-[#06a3da]/25 blur-3xl"
-        />
-        <motion.div
-          animate={shouldReduce ? undefined : { scale: [1, 1.1, 1], opacity: [0.15, 0.28, 0.15] }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-[#38bdf8]/20 blur-3xl"
-        />
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06]"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, #ffffff 1px, transparent 0)",
-            backgroundSize: "30px 30px",
-          }}
+          className="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-[#06a3da]/20 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -157,129 +163,73 @@ export default function ServiceDetailClient({
             All Services
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7 space-y-6">
-              <motion.span
-                initial={shouldReduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: EASE_OUT }}
-                className="inline-flex items-center gap-2 rounded-full border border-[#06a3da]/35 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#38bdf8]"
-              >
-                <HeroIcon className="h-3.5 w-3.5" />
-                {content.eyebrow}
-              </motion.span>
+          <div className="max-w-3xl space-y-6">
+            <motion.span
+              initial={shouldReduce ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EASE_OUT }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#06a3da]/40 bg-[#091e3e]/60 backdrop-blur-md px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#38bdf8]"
+            >
+              <HeroIcon className="h-3.5 w-3.5" />
+              {content.eyebrow}
+            </motion.span>
 
-              <motion.h1
-                initial={shouldReduce ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-                className="text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight"
-              >
-                {content.heroTitle}{" "}
-                <span className="text-[#38bdf8]">{content.heroAccent}</span>
-              </motion.h1>
+            <motion.h1
+              initial={shouldReduce ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
+              className="text-3xl sm:text-5xl font-extrabold leading-[1.12] tracking-tight drop-shadow-sm"
+            >
+              {content.heroTitle}{" "}
+              <span className="text-[#38bdf8]">{content.heroAccent}</span>
+            </motion.h1>
 
-              <motion.p
-                initial={shouldReduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT }}
-                className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl"
-              >
-                {content.heroDescription}
-              </motion.p>
+            <motion.p
+              initial={shouldReduce ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT }}
+              className="text-slate-100 text-base sm:text-lg leading-relaxed max-w-2xl drop-shadow-sm"
+            >
+              {content.heroDescription}
+            </motion.p>
 
-              <motion.div
-                initial={shouldReduce ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
-                className="flex flex-wrap items-center gap-4 pt-1"
+            <motion.div
+              initial={shouldReduce ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
+              className="flex flex-wrap items-center gap-4 pt-1"
+            >
+              <Link
+                href={`/contact?tab=quote&service=${encodeURIComponent(serviceEyebrow)}`}
+                className="inline-flex items-center gap-2 rounded-xl bg-[#06a3da] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#06a3da]/30 transition hover:bg-[#0487b6] hover:-translate-y-0.5"
               >
-                <Link
-                  href={`/contact?tab=quote&service=${encodeURIComponent(serviceEyebrow)}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#06a3da] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#06a3da]/30 transition hover:bg-[#0487b6] hover:-translate-y-0.5"
+                {content.heroCtaLabel}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <a
+                href="#capabilities"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#091e3e]/50 backdrop-blur-md px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
+              >
+                Explore Capabilities
+              </a>
+            </motion.div>
+
+            <motion.div
+              initial={shouldReduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.34 }}
+              className="flex flex-wrap gap-2.5 pt-2"
+            >
+              {content.heroTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#091e3e]/55 backdrop-blur-sm px-3.5 py-1 text-xs font-semibold text-slate-100"
                 >
-                  {content.heroCtaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <a
-                  href="#capabilities"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/20"
-                >
-                  Explore Capabilities
-                </a>
-              </motion.div>
-
-              <motion.div
-                initial={shouldReduce ? false : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.34 }}
-                className="flex flex-wrap gap-2.5 pt-2"
-              >
-                {content.heroTags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-semibold text-slate-200"
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#38bdf8]" />
-                    {tag}
-                  </span>
-                ))}
-              </motion.div>
-            </div>
-
-            {/* Right Floating Visual */}
-            <div className="lg:col-span-5">
-              <motion.div
-                initial={shouldReduce ? false : { opacity: 0, y: 20, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
-                className="relative"
-              >
-                <motion.div
-                  animate={shouldReduce ? undefined : { y: [0, -6, 0] }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="overflow-hidden rounded-3xl border border-white/20 bg-slate-900 aspect-[4/3] shadow-2xl relative"
-                >
-                  {content.slug === "video-ads" && VIDEO_ADS_SHOWCASE[0] ? (
-                    <video
-                      src={`${VIDEO_ADS_SHOWCASE[0].src}#t=0.1`}
-                      poster={content.heroVisualImage}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <img
-                      src={content.heroVisualImage}
-                      alt={content.heroVisualAlt}
-                      className="h-full w-full object-cover"
-                    />
-                  )}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e]/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-[#091e3e]/85 backdrop-blur-md px-4 py-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#06a3da] text-white">
-                        <HeroIcon className="h-4 w-4" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-xs font-extrabold text-white truncate">
-                          {serviceEyebrow}
-                        </p>
-                        <p className="text-[11px] text-slate-300 truncate">
-                          Atriowings Technologies
-                        </p>
-                      </div>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 shrink-0">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                      Active
-                    </span>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#38bdf8]" />
+                  {tag}
+                </span>
+              ))}
+            </motion.div>
           </div>
         </div>
       </section>

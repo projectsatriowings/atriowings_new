@@ -27,7 +27,7 @@ export default async function AboutPage() {
 
   return (
     <>
-      <section className="bg-[#091e3e] text-white py-20 relative overflow-hidden">
+      <section className="bg-[#091e3e] text-white pt-32 pb-20 relative overflow-hidden">
         <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#06a3da]/20 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <span className="inline-flex rounded-full border border-[#06a3da]/30 bg-white/10 px-4 py-1 text-xs font-bold uppercase tracking-wider text-[#38bdf8]">

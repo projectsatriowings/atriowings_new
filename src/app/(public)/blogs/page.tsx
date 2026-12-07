@@ -28,7 +28,7 @@ export default async function BlogsPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/80 via-white to-slate-50 pt-14 pb-8 border-b border-slate-100">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/80 via-white to-slate-50 pt-28 pb-10 border-b border-slate-100">
         <div className="pointer-events-none absolute -top-24 right-1/4 h-64 w-64 rounded-full bg-[#06a3da]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="space-y-3 max-w-2xl">

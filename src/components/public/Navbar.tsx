@@ -29,20 +29,31 @@ export default function PublicNavbar() {
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+  const isDarkHeroRoute =
+    pathname === "/" ||
+    pathname === "/about" ||
+    pathname === "/contact" ||
+    pathname === "/portfolio" ||
+    pathname === "/privacy" ||
+    pathname === "/terms" ||
+    pathname.startsWith("/services/");
+
+  const useLightText = !scrolled && isDarkHeroRoute;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? "bg-white/90 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
-          : "bg-white/95 backdrop-blur-md border-b border-slate-100"
+          ? "bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
+          : "bg-transparent border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
         <Link href="/" className="flex items-center shrink-0" aria-label="Atriowings Technologies Home">
           <img
-            src="/img/brand-logo.png"
+            src={useLightText ? "/img/brand-logo-white.png" : "/img/brand-logo.png"}
             alt="Atriowings Technologies"
-            className="h-11 sm:h-12 w-auto object-contain"
+            className="h-11 sm:h-12 w-auto object-contain transition-opacity duration-300"
           />
         </Link>
 
@@ -55,7 +66,13 @@ export default function PublicNavbar() {
                 key={item.href}
                 href={item.href}
                 className={`relative px-4 py-2 text-sm font-bold transition-colors ${
-                  active ? "text-[#06a3da]" : "text-[#091e3e] hover:text-[#06a3da]"
+                  useLightText
+                    ? active
+                      ? "text-[#38bdf8]"
+                      : "text-white/90 hover:text-[#38bdf8]"
+                    : active
+                      ? "text-[#06a3da]"
+                      : "text-[#091e3e] hover:text-[#06a3da]"
                 }`}
               >
                 {item.label}
@@ -63,7 +80,9 @@ export default function PublicNavbar() {
                   <motion.span
                     layoutId="navbar-active-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-[#06a3da]"
+                    className={`absolute inset-x-3 -bottom-1 h-0.5 rounded-full ${
+                      useLightText ? "bg-[#38bdf8]" : "bg-[#06a3da]"
+                    }`}
                   />
                 )}
               </Link>
@@ -74,7 +93,11 @@ export default function PublicNavbar() {
         <div className="hidden lg:flex items-center gap-3">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#091e3e] px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-[#091e3e]/15 transition hover:bg-[#06a3da] hover:shadow-[#06a3da]/25"
+            className={`inline-flex items-center gap-1.5 rounded-xl px-5 py-2.5 text-sm font-bold transition ${
+              useLightText
+                ? "border border-white/25 bg-white/15 backdrop-blur-md text-white hover:bg-[#06a3da] hover:border-[#06a3da]"
+                : "bg-[#091e3e] text-white shadow-md shadow-[#091e3e]/15 hover:bg-[#06a3da] hover:shadow-[#06a3da]/25"
+            }`}
           >
             Let&apos;s Talk
             <ArrowUpRight className="h-4 w-4" />
@@ -85,7 +108,11 @@ export default function PublicNavbar() {
         <button
           type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden rounded-xl border border-slate-200 p-2.5 text-[#091e3e] hover:bg-slate-50"
+          className={`lg:hidden rounded-xl border p-2.5 transition ${
+            useLightText
+              ? "border-white/25 bg-white/10 text-white hover:bg-white/20"
+              : "border-slate-200 text-[#091e3e] hover:bg-slate-50"
+          }`}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >

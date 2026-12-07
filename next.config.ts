@@ -11,6 +11,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  transpilePackages: ["framer-motion", "lucide-react"],
   images: {
     remotePatterns: [
       {

@@ -26,6 +26,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
+  Scale,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -43,6 +44,7 @@ const NAV_ITEMS = [
   { label: "Media Library", href: "/admin/media", icon: ImageIcon },
   { label: "Website Settings", href: "/admin/settings", icon: Settings },
   { label: "SEO Settings", href: "/admin/seo", icon: Globe },
+  { label: "Legal Pages", href: "/admin/legal", icon: Scale },
   { label: "Admin Profile", href: "/admin/profile", icon: UserCog },
   { label: "Audit Logs", href: "/admin/audit-logs", icon: History },
 ];

@@ -91,6 +91,14 @@ model SiteSettings {
   defaultSeoTitle       String   @default("Atriowings Technologies | Web Development & Digital Marketing")
   defaultSeoDescription String   @default("Atriowings Technologies delivers expert web development, SEO, and digital marketing services to help your business grow.")
   defaultOgImage        String?  @default("/img/og-image.png")
+  privacyPolicyTitle     String   @default("Privacy Policy")
+  privacyPolicySubtitle  String   @default("How Atriowings Technologies collects, safeguards, and uses the personal and business information you share with us.")
+  privacyPolicyUpdatedAt String   @default("December 2026")
+  privacyPolicyContent   String   @default("")
+  termsTitle             String   @default("Terms & Conditions")
+  termsSubtitle          String   @default("Clear guidelines governing access to the Atriowings Technologies website, intellectual property, and client service engagements.")
+  termsUpdatedAt         String   @default("December 2026")
+  termsContent           String   @default("")
   updatedAt             DateTime @updatedAt
 }
 
