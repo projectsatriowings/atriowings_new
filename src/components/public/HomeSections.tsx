@@ -10,9 +10,7 @@ import {
   CheckCircle2,
   Code2,
   Layers,
-  Megaphone,
   PenTool,
-  ShieldCheck,
   Sparkles,
   TrendingUp,
   Video,
@@ -75,8 +73,6 @@ const SERVICE_ICONS: Record<string, typeof Code2> = {
   "digital-marketing": TrendingUp,
   "product-design": PenTool,
   "video-ads": Video,
-  "content-writing": Megaphone,
-  consultation: ShieldCheck,
 };
 
 function formatShortDate(iso: string | null): string | null {
