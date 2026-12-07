@@ -229,8 +229,8 @@ async function main() {
     },
     {
       slug: "product-design",
-      title: "Product Design Built for Clarity and Conversion",
-      eyebrow: "Product Design",
+      title: "Product Development Built for Clarity and Conversion",
+      eyebrow: "Product Development",
       shortDesc:
         "Stunning user interfaces and deeply researched user experiences designed to align with user needs and simplify system controls.",
       detailedDesc:

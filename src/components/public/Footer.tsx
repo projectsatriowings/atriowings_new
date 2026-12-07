@@ -197,7 +197,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
               {[
                 { label: "Web Development", href: "/services/web-developing" },
                 { label: "Digital Marketing & SEO", href: "/services/digital-marketing" },
-                { label: "Product Design", href: "/services/product-design" },
+                { label: "Product Development", href: "/services/product-design" },
                 { label: "Video Ads & Editing", href: "/services/video-ads" },
               ].map((s) => (
                 <li key={s.href}>
