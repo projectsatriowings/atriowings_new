@@ -171,3 +171,14 @@ export const jobOpeningSchema = z.object({
   isPublished: z.boolean().default(true),
   displayOrder: z.coerce.number().int().min(0).default(0),
 });
+
+export const legalPagesSchema = z.object({
+  privacyPolicyTitle: z.string().trim().min(2, "Privacy Policy title is required").max(160),
+  privacyPolicySubtitle: z.string().trim().min(5, "Privacy Policy subtitle is required").max(400),
+  privacyPolicyUpdatedAt: z.string().trim().min(2, "Updated date label is required").max(80),
+  privacyPolicyContent: z.string().trim().min(20, "Privacy Policy content is required").max(40000),
+  termsTitle: z.string().trim().min(2, "Terms & Conditions title is required").max(160),
+  termsSubtitle: z.string().trim().min(5, "Terms & Conditions subtitle is required").max(400),
+  termsUpdatedAt: z.string().trim().min(2, "Terms updated date label is required").max(80),
+  termsContent: z.string().trim().min(20, "Terms & Conditions content is required").max(40000),
+});

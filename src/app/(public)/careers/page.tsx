@@ -37,7 +37,7 @@ export default async function CareersPage() {
   return (
     <>
       {/* Clean Light Editorial Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/85 via-white to-slate-50 border-b border-slate-200/70 pt-14 pb-12">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/85 via-white to-slate-50 border-b border-slate-200/70 pt-28 pb-12">
         <div className="pointer-events-none absolute -top-24 right-1/4 h-72 w-72 rounded-full bg-[#06a3da]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
           <div className="space-y-4 max-w-2xl">

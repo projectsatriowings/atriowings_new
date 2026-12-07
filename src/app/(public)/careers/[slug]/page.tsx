@@ -46,7 +46,7 @@ export default async function CareerDetailPage({
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Clean Light Editorial Header */}
-      <header className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/85 via-white to-slate-50 border-b border-slate-200/70 pt-10 pb-10">
+      <header className="relative overflow-hidden bg-gradient-to-b from-[#eef9ff]/85 via-white to-slate-50 border-b border-slate-200/70 pt-28 pb-10">
         <div className="pointer-events-none absolute -top-24 right-1/4 h-64 w-64 rounded-full bg-[#06a3da]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="space-y-4">

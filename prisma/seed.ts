@@ -2,6 +2,7 @@ import "dotenv/config";
 import fs from "fs";
 import path from "path";
 import { PrismaClient, PublishStatus } from "@prisma/client";
+import { DEFAULT_PRIVACY_POLICY, DEFAULT_TERMS_CONDITIONS } from "../src/lib/legal-content";
 
 const prisma = new PrismaClient();
 
@@ -33,6 +34,14 @@ async function main() {
       defaultSeoDescription:
         "Atriowings Technologies delivers expert web development, SEO, and digital marketing services to help your business grow.",
       defaultOgImage: "/img/og-image.png",
+      privacyPolicyTitle: DEFAULT_PRIVACY_POLICY.title,
+      privacyPolicySubtitle: DEFAULT_PRIVACY_POLICY.subtitle,
+      privacyPolicyUpdatedAt: DEFAULT_PRIVACY_POLICY.updatedAt,
+      privacyPolicyContent: DEFAULT_PRIVACY_POLICY.content,
+      termsTitle: DEFAULT_TERMS_CONDITIONS.title,
+      termsSubtitle: DEFAULT_TERMS_CONDITIONS.subtitle,
+      termsUpdatedAt: DEFAULT_TERMS_CONDITIONS.updatedAt,
+      termsContent: DEFAULT_TERMS_CONDITIONS.content,
     },
   });
 

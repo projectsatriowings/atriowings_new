@@ -8,6 +8,7 @@ import { logAdminAction } from "@/lib/audit";
 import {
   blogPostSchema,
   jobOpeningSchema,
+  legalPagesSchema,
   serviceSchema,
   siteSettingsSchema,
 } from "@/lib/validations";
@@ -125,6 +126,56 @@ export async function updateSiteSettingsAction(
   revalidatePath("/admin/settings");
   revalidatePath("/admin/seo");
   return { success: true, message: "Settings saved and published." };
+}
+
+export async function updateLegalPagesAction(
+  _prev: ActionResponse | null,
+  formData: FormData
+): Promise<ActionResponse> {
+  const session = await requireAdminSession();
+
+  const parsed = legalPagesSchema.safeParse({
+    privacyPolicyTitle: formData.get("privacyPolicyTitle"),
+    privacyPolicySubtitle: formData.get("privacyPolicySubtitle"),
+    privacyPolicyUpdatedAt: formData.get("privacyPolicyUpdatedAt"),
+    privacyPolicyContent: formData.get("privacyPolicyContent"),
+    termsTitle: formData.get("termsTitle"),
+    termsSubtitle: formData.get("termsSubtitle"),
+    termsUpdatedAt: formData.get("termsUpdatedAt"),
+    termsContent: formData.get("termsContent"),
+  });
+
+  if (!parsed.success) {
+    return {
+      success: false,
+      message: parsed.error.issues[0]?.message || "Invalid legal page input.",
+    };
+  }
+
+  const sanitizedData = {
+    ...parsed.data,
+    privacyPolicyContent: sanitizeBlogHtml(parsed.data.privacyPolicyContent),
+    termsContent: sanitizeBlogHtml(parsed.data.termsContent),
+  };
+
+  await prisma.siteSettings.upsert({
+    where: { id: "default" },
+    update: sanitizedData,
+    create: { id: "default", ...sanitizedData },
+  });
+
+  await logAdminAction({
+    adminId: session.admin.id,
+    action: "LEGAL_PAGES_UPDATED",
+    entityType: "SiteSettings",
+    entityId: "default",
+  });
+
+  revalidatePath("/privacy");
+  revalidatePath("/terms");
+  revalidatePath("/admin/legal");
+  revalidatePath("/admin/settings");
+  return { success: true, message: "Privacy Policy & Terms saved and published." };
 }
 
 export async function upsertPageContentAction(

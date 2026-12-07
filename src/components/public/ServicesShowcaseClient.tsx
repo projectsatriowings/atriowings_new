@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   BarChart3,
   CheckCircle2,
   ChevronDown,
@@ -23,6 +23,7 @@ import {
   Video,
 } from "lucide-react";
 import { RevealSection, StaggerCard, StaggerGrid } from "@/components/motion/MotionPrimitives";
+import ServiceWheel, { type WheelItem } from "@/components/ServiceWheel";
 
 export interface ServiceShowcaseItem {
   id: string;
@@ -79,6 +80,13 @@ const DISCIPLINE_META: Record<
     accentText: "text-rose-500",
     fallbackImage: "/img/Services/video-ads3-opt.webp",
   },
+};
+
+const WHEEL_ITEM_META: Record<string, WheelItem> = {
+  "web-developing": { label: "Web", big: "99+", small: "Performance" },
+  "digital-marketing": { label: "Marketing", big: "SEO", small: "Digital Marketing" },
+  "product-design": { label: "Design", big: "+85%", small: "Usability" },
+  "video-ads": { label: "Video", big: "3x", small: "Engagement" },
 };
 
 const PROVEN_RESULTS = [
@@ -146,10 +154,19 @@ export default function ServicesShowcaseClient({
   services: ServiceShowcaseItem[];
   phone: string;
 }) {
+  const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeWorkStep, setActiveWorkStep] = useState(0);
   const [isTimelinePaused, setIsTimelinePaused] = useState(false);
   const shouldReduce = useReducedMotion();
+
+  useEffect(() => {
+    if (services.length <= 1) return;
+    const timer = window.setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % services.length);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, services.length]);
 
   useEffect(() => {
     if (shouldReduce || isTimelinePaused) return;
@@ -170,6 +187,16 @@ export default function ServicesShowcaseClient({
       })
     : null;
 
+  const wheelItems: WheelItem[] = services.map((service, idx) => {
+    const preset = WHEEL_ITEM_META[service.slug];
+    if (preset) return preset;
+    return {
+      label: service.eyebrow.split(" ")[0] || `0${idx + 1}`,
+      big: service.metricValue || `0${idx + 1}`,
+      small: service.eyebrow,
+    };
+  });
+
   const jumpToService = (slug: string) => {
     const idx = services.findIndex((s) => s.slug === slug);
     if (idx !== -1) {
@@ -182,7 +209,7 @@ export default function ServicesShowcaseClient({
   return (
     <>
       {/* 1. LIGHT ANIMATED HERO WITH ISOMETRIC 3D TECH BACKGROUND */}
-      <section className="relative overflow-hidden bg-[#eaf4ff] pt-16 pb-24 lg:pt-24 lg:pb-28">
+      <section className="relative overflow-hidden bg-[#eaf4ff] pt-28 pb-24 lg:pt-36 lg:pb-28">
         {/* Isometric 3D Tech Illustration Background */}
         <motion.div
           initial={shouldReduce ? false : { opacity: 0, scale: 1.03 }}
@@ -504,7 +531,7 @@ export default function ServicesShowcaseClient({
       </section>
 
       {/* 2. INTERACTIVE 4 DISCIPLINES SHOWCASE */}
-      <section id="disciplines" className="py-20 lg:py-24 bg-white scroll-mt-20">
+      <section id="disciplines" className="py-20 lg:py-24 bg-white scroll-mt-20 overflow-x-clip">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={shouldReduce ? false : { opacity: 0, y: 20 }}
@@ -570,216 +597,59 @@ export default function ServicesShowcaseClient({
           </motion.div>
 
           {activeService && activeMeta && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Tab Selector + Helper Card */}
-              <div className="lg:col-span-4 space-y-3">
-                {services.map((service, idx) => {
-                  const meta = DISCIPLINE_META[service.slug] ?? {
-                    subtitle: "End-to-end digital execution",
-                    icon: Layers,
-                    accentBg: "bg-[#eef9ff]",
-                    accentText: "text-[#06a3da]",
-                    fallbackImage: "/img/Services/webdesiging1.webp",
-                  };
-                  const Icon = meta.icon;
-                  const isActive = idx === activeIndex;
-                  const num = String(idx + 1).padStart(2, "0");
-
-                  return (
-                    <motion.div
-                      key={service.id}
-                      initial={shouldReduce ? false : { opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT }}
-                      whileHover={shouldReduce ? undefined : { y: -3 }}
-                    >
-                      <Link
-                        href={`/services/${service.slug}`}
-                        onMouseEnter={() => setActiveIndex(idx)}
-                        onFocus={() => setActiveIndex(idx)}
-                        className={`group relative overflow-hidden w-full text-left rounded-2xl border p-4 transition-all duration-300 flex items-center justify-between gap-3 ${
-                          isActive
-                            ? "border-[#06a3da]/55 bg-gradient-to-r from-[#e6f4ff] via-[#f4f9ff] to-[#eeebff] shadow-md shadow-[#06a3da]/12"
-                            : "border-slate-200/80 bg-gradient-to-r from-[#f7fbff] via-white to-[#f6f4ff] hover:border-[#06a3da]/45 hover:from-[#ebf6ff] hover:to-[#efeaff] hover:shadow-md hover:shadow-[#06a3da]/10"
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="active-discipline-bar"
-                            transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                            className="absolute left-0 top-3 bottom-3 w-1 rounded-r-full bg-[#06a3da]"
-                          />
-                        )}
-                        <div className="flex items-center gap-3.5 min-w-0">
-                          <div
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${meta.accentBg} ${meta.accentText}`}
-                          >
-                            <Icon className="h-5 w-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <p className="text-sm font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors truncate">
-                              {service.eyebrow}
-                            </p>
-                            <p className="text-xs text-slate-500 truncate">{meta.subtitle}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span
-                            className={`text-xs font-bold ${
-                              isActive ? "text-[#06a3da]" : "text-slate-400 group-hover:text-[#06a3da]"
-                            }`}
-                          >
-                            {num}
-                          </span>
-                          <ArrowRight
-                            className={`h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 ${
-                              isActive
-                                ? "text-[#06a3da]"
-                                : "text-slate-300 group-hover:text-[#06a3da]"
-                            }`}
-                          />
-                        </div>
-                      </Link>
-                    </motion.div>
-                  );
-                })}
-
-                <div className="rounded-2xl border border-slate-200/80 bg-slate-50/90 p-5 space-y-2 mt-4">
-                  <p className="text-xs font-extrabold text-[#091e3e]">Need more than one?</p>
-                  <p className="text-xs text-slate-600 leading-relaxed">
-                    Bundle website, marketing, design and video into one growth plan with a single
-                    point of contact.
-                  </p>
-                  <Link
-                    href="/contact?tab=quote"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#06a3da] hover:underline pt-1"
-                  >
-                    Build my growth plan
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Active Showcase Card */}
-              <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Dynamic Discipline Details (Updated on Wheel Spin) */}
+              <div className="lg:col-span-6 min-w-0">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id}
-                    initial={shouldReduce ? false : { opacity: 0, y: 14 }}
+                    initial={shouldReduce ? false : { opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={shouldReduce ? undefined : { opacity: 0, y: -10 }}
-                    transition={{ duration: 0.35, ease: EASE_OUT }}
-                    className="relative overflow-hidden rounded-3xl border border-[#bae6fd]/70 bg-gradient-to-br from-[#eef7ff] via-[#ffffff] to-[#efecff] p-5 sm:p-7 shadow-xl shadow-[#06a3da]/10 space-y-7"
+                    exit={shouldReduce ? undefined : { opacity: 0, y: -8 }}
+                    transition={{ duration: 0.3, ease: EASE_OUT }}
+                    className="space-y-6"
                   >
-                    <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#bae6fd]/35 blur-2xl" />
-                    <div className="pointer-events-none absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#c7d2fe]/35 blur-2xl" />
-                    {/* Visual Stage Using Website Image or Video Preview */}
-                    <Link
-                      href={`/services/${activeService.slug}`}
-                      className="group relative block overflow-hidden rounded-2xl border border-slate-100 bg-[#091e3e] aspect-[16/9]"
-                    >
-                      {activeService.slug === "video-ads" ? (
-                        <video
-                          src={encodeURI(
-                            "/WhatsApp Unknown 2026-12-05 at 3.32.15 PM/WhatsApp Video 2026-12-05 at 3.25.25 PM.mp4"
-                          ) + "#t=0.1"}
-                          poster={activeService.imageUrl || activeMeta.fallbackImage}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      ) : (
-                        <img
-                          src={activeService.imageUrl || activeMeta.fallbackImage}
-                          alt={activeService.eyebrow}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      )}
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091e3e]/70 via-[#091e3e]/10 to-transparent" />
-
-                      {/* Floating Top-Left Pill */}
-                      <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#091e3e]/85 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
-                        <span className="h-2 w-2 rounded-full bg-[#38bdf8]" />
-                        {activeService.eyebrow}
-                      </div>
-
-                      {/* Floating Top-Right Pill */}
-                      <div className="absolute top-4 right-4 hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-[#091e3e] shadow-md group-hover:bg-[#06a3da] group-hover:text-white transition">
-                        Open Service Page
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </div>
-
-                      {/* Floating Bottom-Left Metric Overlay */}
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#06a3da]/25 bg-[#eef9ff] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
+                        <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+                        <span>&middot;</span>
+                        <span>{activeService.eyebrow}</span>
+                      </span>
                       {activeService.metricValue && (
-                        <div className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white/95 backdrop-blur-md px-4 py-2.5 shadow-lg">
-                          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#10b981] font-extrabold text-xs">
-                            <Sparkles className="h-4 w-4" />
-                          </span>
-                          <div>
-                            <p className="text-xs font-extrabold text-[#091e3e]">
-                              {activeService.metricValue}
-                            </p>
-                            <p className="text-[11px] text-slate-500 line-clamp-1 max-w-[230px]">
-                              {activeService.metricLabel || "Verified client outcome"}
-                            </p>
-                          </div>
-                        </div>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#091e3e] px-3 py-1 text-xs font-bold text-[#38bdf8]">
+                          <Sparkles className="h-3.5 w-3.5" />
+                          {activeService.metricValue}
+                        </span>
                       )}
-                    </Link>
+                    </div>
 
-                    {/* Service Info & Feature Checklist */}
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-                      <div className="md:col-span-7 space-y-4">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <span className="text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
-                            {String(activeIndex + 1).padStart(2, "0")} &middot;{" "}
-                            {activeService.eyebrow}
-                          </span>
-                          {activeService.metricValue && (
-                            <span className="rounded-full bg-emerald-50 px-3 py-0.5 text-xs font-bold text-[#10b981]">
-                              {activeService.metricValue}
-                            </span>
-                          )}
-                        </div>
-
-                        <h3 className="text-2xl sm:text-3xl font-extrabold text-[#091e3e] leading-snug">
+                    <div className="space-y-3">
+                      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#091e3e] leading-tight">
+                        <Link
+                          href={`/services/${activeService.slug}`}
+                          className="hover:text-[#06a3da] transition-colors"
+                        >
                           {activeService.title}
-                        </h3>
+                        </Link>
+                      </h3>
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#06a3da]">
+                        {activeMeta.subtitle}
+                      </p>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        {activeService.shortDesc}
+                      </p>
+                    </div>
 
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                          {activeService.shortDesc}
-                        </p>
-
-                        <div className="flex flex-wrap items-center gap-4 pt-2">
-                          <Link
-                            href={`/services/${activeService.slug}`}
-                            className="inline-flex items-center gap-2 rounded-xl bg-[#091e3e] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#091e3e]/15 transition hover:bg-[#06a3da]"
-                          >
-                            View Service Details
-                            <ArrowRight className="h-4 w-4" />
-                          </Link>
-                          <Link
-                            href={`/contact?tab=quote&service=${encodeURIComponent(activeService.eyebrow)}`}
-                            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#06a3da] hover:underline"
-                          >
-                            Request a Quote
-                            <ArrowRight className="h-4 w-4" />
-                          </Link>
-                        </div>
-                      </div>
-
-                      <div className="md:col-span-5 rounded-2xl border border-slate-100 bg-slate-50/80 p-5 space-y-3">
+                    {activeService.features.length > 0 && (
+                      <div className="space-y-2.5 pt-1">
                         <p className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-                          What You Get
+                          Key Deliverables
                         </p>
-                        <ul className="space-y-2.5">
-                          {activeService.features.slice(0, 5).map((f) => (
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5">
+                          {activeService.features.slice(0, 6).map((f) => (
                             <li
                               key={f.id}
-                              className="flex items-start gap-2.5 text-xs sm:text-sm font-semibold text-[#091e3e]"
+                              className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-[#091e3e]"
                             >
                               <CheckCircle2 className="h-4 w-4 text-[#06a3da] shrink-0 mt-0.5" />
                               <span>{f.title}</span>
@@ -787,9 +657,50 @@ export default function ServicesShowcaseClient({
                           ))}
                         </ul>
                       </div>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-4 pt-2">
+                      <Link
+                        href={`/services/${activeService.slug}`}
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#091e3e] px-5 py-3 text-sm font-bold text-white shadow-md shadow-[#091e3e]/15 transition hover:bg-[#06a3da]"
+                      >
+                        Explore {activeService.eyebrow}
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                      <Link
+                        href={`/contact?tab=quote&service=${encodeURIComponent(activeService.eyebrow)}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#06a3da] hover:underline"
+                      >
+                        Request a Quote
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    </div>
+
+                    <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                      <span>Need website, marketing, design and video together?</span>
+                      <Link
+                        href="/contact?tab=quote"
+                        className="inline-flex items-center gap-1 font-bold text-[#06a3da] hover:underline"
+                      >
+                        Build my growth plan
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
                   </motion.div>
                 </AnimatePresence>
+              </div>
+
+              {/* Right Interactive Themed Service Wheel */}
+              <div className="lg:col-span-6 flex items-center justify-center px-2 sm:px-4">
+                <ServiceWheel
+                  items={wheelItems}
+                  activeIndex={activeIndex}
+                  onChange={setActiveIndex}
+                  onSelectActive={(idx) => {
+                    const target = services[idx];
+                    if (target) router.push(`/services/${target.slug}`);
+                  }}
+                />
               </div>
             </div>
           )}
