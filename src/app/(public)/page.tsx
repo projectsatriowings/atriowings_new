@@ -1,43 +1,45 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, withDbRetry } from "@/lib/prisma";
 import HomeSections from "@/components/public/HomeSections";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const [settings, pages, services, projects, clients, blogs] = await Promise.all([
-    prisma.siteSettings.findUnique({ where: { id: "default" } }),
-    prisma.pageContent.findMany({ where: { pageKey: "home", isPublished: true } }),
-    prisma.service.findMany({
-      where: { isPublished: true },
-      orderBy: { displayOrder: "asc" },
-      select: {
-        id: true,
-        slug: true,
-        eyebrow: true,
-        title: true,
-        shortDesc: true,
-        metricValue: true,
-        imageUrl: true,
-      },
-    }),
-    prisma.portfolioProject.findMany({
-      where: { isPublished: true, isFeatured: true },
-      orderBy: { displayOrder: "asc" },
-      take: 4,
-      include: { category: { select: { name: true } } },
-    }),
-    prisma.client.findMany({
-      where: { isPublished: true },
-      orderBy: { displayOrder: "asc" },
-      select: { id: true, name: true, logoUrl: true },
-    }),
-    prisma.blogPost.findMany({
-      where: { status: "PUBLISHED" },
-      orderBy: { publishedAt: "desc" },
-      take: 3,
-      include: { category: { select: { name: true } } },
-    }),
-  ]);
+  const [settings, pages, services, projects, clients, blogs] = await withDbRetry(() =>
+    Promise.all([
+      prisma.siteSettings.findUnique({ where: { id: "default" } }),
+      prisma.pageContent.findMany({ where: { pageKey: "home", isPublished: true } }),
+      prisma.service.findMany({
+        where: { isPublished: true },
+        orderBy: { displayOrder: "asc" },
+        select: {
+          id: true,
+          slug: true,
+          eyebrow: true,
+          title: true,
+          shortDesc: true,
+          metricValue: true,
+          imageUrl: true,
+        },
+      }),
+      prisma.portfolioProject.findMany({
+        where: { isPublished: true, isFeatured: true },
+        orderBy: { displayOrder: "asc" },
+        take: 4,
+        include: { category: { select: { name: true } } },
+      }),
+      prisma.client.findMany({
+        where: { isPublished: true },
+        orderBy: { displayOrder: "asc" },
+        select: { id: true, name: true, logoUrl: true },
+      }),
+      prisma.blogPost.findMany({
+        where: { status: "PUBLISHED" },
+        orderBy: { publishedAt: "desc" },
+        take: 3,
+        include: { category: { select: { name: true } } },
+      }),
+    ])
+  );
 
   const hero = pages.find((p) => p.sectionKey === "hero") ?? {
     title: "Web Development, Digital Marketing & Product Services",
