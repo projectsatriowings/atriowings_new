@@ -6,7 +6,7 @@ set -euo pipefail
 # Usage: chmod +x deploy.sh && ./deploy.sh
 # ==============================================================================
 
-APP_NAME="atriowings"
+APP_NAME="atriowings_updated"
 APP_PORT="5030"
 PRIMARY_DOMAIN="atriowings.in"
 ALL_DOMAINS="atriowings.in www.atriowings.in atriowings.com www.atriowings.com"
