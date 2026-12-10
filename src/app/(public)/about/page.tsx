@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { RevealSection, StaggerCard, StaggerGrid, ParallaxMedia } from "@/components/motion/MotionPrimitives";
+import { RevealSection, StaggerCard, StaggerGrid } from "@/components/motion/MotionPrimitives";
 import { ArrowRight, CheckCircle2, Compass, Eye, Target } from "lucide-react";
 
 export const revalidate = 60;
@@ -77,13 +77,11 @@ export default async function AboutPage() {
           </RevealSection>
 
           <div className="lg:col-span-6">
-            <ParallaxMedia className="rounded-3xl border border-slate-200 shadow-xl aspect-[4/3]">
-              <img
-                src={story?.imageUrl || "/img/about1.webp"}
-                alt="Atriowings Technologies Studio"
-                className="h-full w-full object-cover"
-              />
-            </ParallaxMedia>
+            <img
+              src={story?.imageUrl || "/img/about-story-generated.webp"}
+              alt="Atriowings Technologies Studio"
+              className="w-full h-auto object-contain"
+            />
           </div>
         </div>
       </section>

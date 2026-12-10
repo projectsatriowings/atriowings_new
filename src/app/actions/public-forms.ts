@@ -84,8 +84,20 @@ export async function submitContactAction(
       to: getAdminNotificationRecipient(),
       replyTo: enquiry.email,
       subject: `New Contact Enquiry: ${enquiry.subject}`,
-      text: `From: ${enquiry.name} (${enquiry.email}, ${enquiry.phone})\n\n${enquiry.message}`,
-      html: `<p><strong>From:</strong> ${escapeHtml(enquiry.name)} (${escapeHtml(enquiry.email)}, ${escapeHtml(enquiry.phone)})</p><p><strong>Subject:</strong> ${escapeHtml(enquiry.subject)}</p><p>${escapeHtml(enquiry.message)}</p>`,
+      text: [
+        `From: ${enquiry.name} (${enquiry.email}, ${enquiry.phone})`,
+        enquiry.companyName ? `Company: ${enquiry.companyName}` : null,
+        `Subject: ${enquiry.subject}`,
+        "",
+        enquiry.message,
+      ]
+        .filter((line) => line !== null)
+        .join("\n"),
+      html: `<p><strong>From:</strong> ${escapeHtml(enquiry.name)} (${escapeHtml(enquiry.email)}, ${escapeHtml(enquiry.phone)})</p>${
+        enquiry.companyName
+          ? `<p><strong>Company:</strong> ${escapeHtml(enquiry.companyName)}</p>`
+          : ""
+      }<p><strong>Subject:</strong> ${escapeHtml(enquiry.subject)}</p><p>${escapeHtml(enquiry.message).replace(/\n/g, "<br/>")}</p>`,
     }),
     sendNotificationEmail({
       to: enquiry.email,
@@ -154,8 +166,32 @@ export async function submitQuoteAction(
       to: getAdminNotificationRecipient(),
       replyTo: quote.email,
       subject: `New Quote Request: ${quote.service}`,
-      text: `From: ${quote.name} (${quote.email})\nService: ${quote.service}\n\n${quote.message}`,
-      html: `<p><strong>From:</strong> ${escapeHtml(quote.name)} (${escapeHtml(quote.email)})</p><p><strong>Service:</strong> ${escapeHtml(quote.service)}</p><p>${escapeHtml(quote.message)}</p>`,
+      text: [
+        `From: ${quote.name} (${quote.email}${quote.phone ? `, ${quote.phone}` : ""})`,
+        quote.companyName ? `Company: ${quote.companyName}` : null,
+        `Service: ${quote.service}`,
+        quote.timeline ? `Timeline: ${quote.timeline}` : null,
+        quote.budget ? `Budget: ${quote.budget}` : null,
+        "",
+        quote.message,
+      ]
+        .filter((line) => line !== null)
+        .join("\n"),
+      html: `<p><strong>From:</strong> ${escapeHtml(quote.name)} (${escapeHtml(quote.email)}${
+        quote.phone ? `, ${escapeHtml(quote.phone)}` : ""
+      })</p>${
+        quote.companyName
+          ? `<p><strong>Company:</strong> ${escapeHtml(quote.companyName)}</p>`
+          : ""
+      }<p><strong>Service:</strong> ${escapeHtml(quote.service)}</p>${
+        quote.timeline
+          ? `<p><strong>Estimated Timeline:</strong> ${escapeHtml(quote.timeline)}</p>`
+          : ""
+      }${
+        quote.budget
+          ? `<p><strong>Budget:</strong> ${escapeHtml(quote.budget)}</p>`
+          : ""
+      }<p><strong>Requirements:</strong><br/>${escapeHtml(quote.message).replace(/\n/g, "<br/>")}</p>`,
     }),
     sendNotificationEmail({
       to: quote.email,
