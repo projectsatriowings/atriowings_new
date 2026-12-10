@@ -78,7 +78,7 @@ export default async function AboutPage() {
 
           <div className="lg:col-span-6">
             <img
-              src={story?.imageUrl || "/img/about-story-isometric.png"}
+              src={story?.imageUrl || "/img/about-story-generated.webp"}
               alt="Atriowings Technologies Studio"
               className="w-full h-auto object-contain"
             />

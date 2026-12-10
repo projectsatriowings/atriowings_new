@@ -76,7 +76,7 @@ async function main() {
       body: "Upgrade your IT Solutions by collaborating with a highly-skilled, experienced, hand-picked team of experts. We ensure your project is in your hands on time at an affordable price.\n\nSince day one, we have believed in a mutual win by creating world-class digital solutions. We paved our path in digital transformation through our proficiency in understanding business challenges and professional competence. We constantly strive to help our clients by harnessing the power of digital solutions, analytics, and advanced technologies to scale clients' businesses.",
       ctaLabel: "Request a Consultation",
       ctaHref: "/contact?tab=quote",
-      imageUrl: "/img/about-story-isometric.png",
+      imageUrl: "/img/about-story-generated.webp",
     },
     {
       pageKey: "about",
