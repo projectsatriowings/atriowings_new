@@ -9,7 +9,7 @@ set -euo pipefail
 APP_NAME="atriowings"
 APP_PORT="5030"
 PRIMARY_DOMAIN="atriowings.in"
-REDIRECT_DOMAINS="atriowings.com www.atriowings.com www.atriowings.in"
+ALL_DOMAINS="atriowings.in www.atriowings.in atriowings.com www.atriowings.com"
 ADMIN_EMAIL="info@atriowings.in"
 
 APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -90,13 +90,7 @@ if [ ! -f "${NGINX_CONF}" ] || ! grep -q "ssl_certificate" "${NGINX_CONF}"; then
   $SUDO tee "${NGINX_CONF}" >/dev/null <<EOF
 server {
     listen 80;
-    server_name ${REDIRECT_DOMAINS};
-    return 301 https://${PRIMARY_DOMAIN}\$request_uri;
-}
-
-server {
-    listen 80;
-    server_name ${PRIMARY_DOMAIN};
+    server_name ${ALL_DOMAINS};
 
     client_max_body_size 15M;
 
@@ -128,16 +122,16 @@ fi
 if ! grep -q "ssl_certificate" "${NGINX_CONF}"; then
   echo "==> Attempting SSL setup with Certbot..."
   if $SUDO certbot --nginx \
-    -d "${PRIMARY_DOMAIN}" \
-    -d "www.${PRIMARY_DOMAIN}" \
-    -d "atriowings.com" \
-    -d "www.atriowings.com" \
+    -d atriowings.in \
+    -d www.atriowings.in \
+    -d atriowings.com \
+    -d www.atriowings.com \
     --non-interactive --agree-tos -m "${ADMIN_EMAIL}" --redirect; then
     echo "==> SSL certificates issued successfully!"
   else
     echo "WARNING: Certbot could not issue SSL yet (DNS may still be propagating)."
     echo "Once DNS points to this VPS, run:"
-    echo "  sudo certbot --nginx -d ${PRIMARY_DOMAIN} -d www.${PRIMARY_DOMAIN} -d atriowings.com -d www.atriowings.com"
+    echo "  sudo certbot --nginx -d atriowings.in -d www.atriowings.in -d atriowings.com -d www.atriowings.com"
   fi
 fi
 
@@ -145,8 +139,7 @@ echo ""
 echo "=================================================================="
 echo " Deployment complete!"
 echo " App running on: http://127.0.0.1:${APP_PORT} (PM2: ${APP_NAME})"
-echo " Primary URL:    https://${PRIMARY_DOMAIN}"
-echo " Redirects:      ${REDIRECT_DOMAINS} -> https://${PRIMARY_DOMAIN}"
+echo " Domains served: https://atriowings.in & https://atriowings.com"
 echo "=================================================================="
 pm2 status "${APP_NAME}"
 
