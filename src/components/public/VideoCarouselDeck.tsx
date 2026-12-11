@@ -83,7 +83,7 @@ export default function VideoCarouselDeck({
 
   return (
     <div
-      className="relative select-none"
+      className="relative isolate z-0 select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

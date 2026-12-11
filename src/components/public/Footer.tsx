@@ -167,6 +167,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
               {[
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
+                { label: "Products", href: "/products" },
                 { label: "Services", href: "/services" },
                 { label: "Portfolio", href: "/portfolio" },
                 { label: "Blogs", href: "/blogs" },
@@ -197,7 +198,8 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
               {[
                 { label: "Web Development", href: "/services/web-developing" },
                 { label: "Digital Marketing & SEO", href: "/services/digital-marketing" },
-                { label: "Product Development", href: "/services/product-design" },
+                { label: "Product Design", href: "/services/product-design" },
+                { label: "Product Development", href: "/products" },
                 { label: "Video Ads & Editing", href: "/services/video-ads" },
               ].map((s) => (
                 <li key={s.href}>

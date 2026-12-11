@@ -397,7 +397,7 @@ async function main() {
       slug: "gjs-hospital-portal",
       summary: "User-friendly patient intake and hospital information portal designed for quick mobile access.",
       categoryId: catMap["healthcare-education"],
-      imageUrl: "/img/portfolio/gjs-hospitals.webp",
+      imageUrl: "/img/portfolio/gjs-hospitals.jpg",
       projectUrl: "https://gjshospitals.com/",
       clientName: "GJS Hospitals",
       displayOrder: 3,

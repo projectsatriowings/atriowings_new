@@ -9,6 +9,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  { label: "Products", href: "/products" },
   { label: "Services", href: "/services" },
   { label: "Blogs", href: "/blogs" },
   { label: "Careers", href: "/careers" },
@@ -42,10 +43,12 @@ export default function PublicNavbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? "bg-white/95 backdrop-blur-xl border-b border-slate-200/80 shadow-sm"
-          : "bg-transparent border-b border-transparent"
+          : isDarkHeroRoute
+            ? "bg-transparent border-b border-transparent"
+            : "bg-white/95 backdrop-blur-md border-b border-slate-100"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-20">

@@ -202,6 +202,54 @@ export const PRODUCT_DESIGN_SOFTWARE: ProductSoftwareItem[] = [
     accent: "from-[#0e7490] to-[#06a3da]",
     imageUrl: "/img/Services/product2.webp",
   },
+  {
+    id: "business-growth",
+    name: "Business Growth Management",
+    shortTag: "CRM, Sales Pipeline & Revenue Suite",
+    category: "Growth & CRM",
+    description:
+      "Unified revenue operations platform tracking lead funnels, conversion analytics, follow-up workflows, and recurring sales targets across every marketing channel.",
+    highlights: [
+      "Visual Lead & Deal Pipeline Stages",
+      "Automated Follow-Ups & Task Reminders",
+      "Revenue Forecast & ROAS Dashboards",
+      "Team Performance & Target Tracking",
+    ],
+    accent: "from-[#06a3da] to-[#091e3e]",
+    imageUrl: "/img/Services/software-business-growth.jpg",
+  },
+  {
+    id: "franchise-management",
+    name: "Franchise Management Software",
+    shortTag: "Multi-Outlet & Royalty Control ERP",
+    category: "Multi-Branch Operations",
+    description:
+      "Centralized franchise network portal to monitor outlet-wise daily revenue, royalty settlements, centralized stock indents, and brand SOP compliance.",
+    highlights: [
+      "Outlet-Wise Real-Time Sales & KPI Sync",
+      "Automated Royalty & Fee Calculations",
+      "Branch Stock Indents & Supply Approvals",
+      "Brand Audit Checklists & Territory Reports",
+    ],
+    accent: "from-[#0284c7] to-[#2563eb]",
+    imageUrl: "/img/Services/software-franchise.jpg",
+  },
+  {
+    id: "academy-management",
+    name: "Academy Management Software",
+    shortTag: "Admissions, Batches, Fees & LMS",
+    category: "Education & Training",
+    description:
+      "Complete institute and coaching academy platform covering student onboarding, batch timetables, biometric/app attendance, automated fee receipts, and exam reports.",
+    highlights: [
+      "Student Admissions & Inquiry CRM",
+      "Batch Scheduling & Faculty Timetables",
+      "Installment Fee Receipts & Due Alerts",
+      "Attendance Logs & Progress Dashboards",
+    ],
+    accent: "from-[#06a3da] to-[#34ad54]",
+    imageUrl: "/img/Services/software-academy.jpg",
+  },
 ];
 
 export const VIDEO_ADS_SHOWCASE: VideoShowcaseItem[] = [
