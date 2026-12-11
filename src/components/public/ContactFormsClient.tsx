@@ -329,7 +329,13 @@ export default function ContactFormsClient({
                 required
                 className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#06a3da] focus:outline-none focus:ring-2 focus:ring-[#06a3da]/15"
               >
-                {services.map((s) => (
+                {Array.from(
+                  new Set([
+                    ...services,
+                    "Product Development",
+                    ...(initialService ? [initialService] : []),
+                  ])
+                ).map((s) => (
                   <option key={s} value={s}>{s}</option>
                 ))}
               </select>

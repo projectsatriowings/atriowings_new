@@ -26,7 +26,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  PRODUCT_DESIGN_SOFTWARE,
   VIDEO_ADS_SHOWCASE,
   type ServicePageContent,
 } from "@/data/serviceShowcaseData";
@@ -596,7 +595,7 @@ export default function ServiceDetailClient({
               <span className="inline-flex items-center gap-2 rounded-full bg-[#eef9ff] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-[#06a3da]">
                 <Layers className="h-3.5 w-3.5" />
                 {content.slug === "product-design"
-                  ? "Product Design Portfolio"
+                  ? "UI/UX Design Deliverables"
                   : content.slug === "video-ads"
                     ? "Video Production Showcase"
                     : `${serviceEyebrow} Projects`}
@@ -605,7 +604,7 @@ export default function ServiceDetailClient({
                 {content.slug === "web-developing" && "Web Development Projects"}
                 {content.slug === "digital-marketing" && "Digital Marketing & SEO Projects"}
                 {content.slug === "video-ads" && "Video Ads & Motion Reels"}
-                {content.slug === "product-design" && "Software & Product Design Suite"}
+                {content.slug === "product-design" && "Product Design Craft & Systems"}
               </h2>
               <p className="text-sm text-slate-600 max-w-2xl">
                 {content.slug === "web-developing" &&
@@ -615,15 +614,17 @@ export default function ServiceDetailClient({
                 {content.slug === "video-ads" &&
                   "Commercial reels, brand stories, and social video ads produced for high engagement."}
                 {content.slug === "product-design" &&
-                  "Specialized billing and management software interfaces crafted for clarity and speed."}
+                  "Clean interface architectures, interactive prototypes, and developer-ready design systems."}
               </p>
             </div>
 
             <Link
-              href="/portfolio"
+              href={content.slug === "product-design" ? "/products" : "/portfolio"}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-bold text-[#091e3e] hover:border-[#06a3da] hover:text-[#06a3da] transition shrink-0"
             >
-              Explore All Projects
+              {content.slug === "product-design"
+                ? "Explore Our Software Products"
+                : "Explore All Projects"}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -740,72 +741,120 @@ export default function ServiceDetailClient({
             </div>
           )}
 
-          {/* Product Design Projects (The 6 Business & Billing Software Suites) */}
+          {/* Product Design UI/UX Deliverables Showcase */}
           {content.slug === "product-design" && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {PRODUCT_DESIGN_SOFTWARE.map((product, idx) => (
-                <motion.div
-                  key={product.id}
-                  initial={shouldReduce ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.5, delay: Math.min(idx * 0.07, 0.35), ease: EASE_OUT }}
-                  whileHover={shouldReduce ? undefined : { y: -4 }}
-                  className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:border-[#06a3da]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
-                      <img
-                        src={product.imageUrl}
-                        alt={product.name}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div
-                        className={`pointer-events-none absolute inset-0 bg-gradient-to-tr ${product.accent} opacity-25`}
-                      />
-                      <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-extrabold text-[#091e3e] shadow-sm">
-                        {product.category}
-                      </span>
-                    </div>
-
-                    <div className="p-6 space-y-3">
-                      <div>
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#06a3da]">
-                          {product.shortTag}
-                        </p>
-                        <h3 className="text-xl font-extrabold text-[#091e3e] mt-0.5 group-hover:text-[#06a3da] transition-colors">
-                          {product.name}
-                        </h3>
+            <div className="space-y-8">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                {[
+                  {
+                    tag: "Design Architecture",
+                    title: "Scalable Design Systems",
+                    desc: "Tokenized color, typography, table, form, and dashboard components structured for consistent multi-screen product growth.",
+                    imageUrl: "/img/Services/Productimgdesignimg2.webp",
+                    bullets: [
+                      "Typography & accessible contrast tokens",
+                      "Component variants & interactive states",
+                      "Tailwind-ready spacing & grid rules",
+                    ],
+                  },
+                  {
+                    tag: "Interactive Prototypes",
+                    title: "Clickable Figma Flows",
+                    desc: "High-fidelity user journeys and counter workflows validated early before committing engineering effort.",
+                    imageUrl: "/img/Services/product2.webp",
+                    bullets: [
+                      "Desktop, POS & mobile responsive views",
+                      "Edge cases, empty & validation states",
+                      "Shareable stakeholder review prototypes",
+                    ],
+                  },
+                  {
+                    tag: "Developer Hand-Off",
+                    title: "Production-Ready Specs",
+                    desc: "Clean auto-layout frames, exported vector icons, and clear visual specs ready for rapid frontend builds.",
+                    imageUrl: "/img/Services/product-development-3d.png",
+                    bullets: [
+                      "Organized Figma frames & naming rules",
+                      "Optimized SVG icon & asset bundles",
+                      "Design QA walkthroughs with developers",
+                    ],
+                  },
+                ].map((deliverable, idx) => (
+                  <motion.div
+                    key={deliverable.title}
+                    initial={shouldReduce ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{ duration: 0.5, delay: idx * 0.08, ease: EASE_OUT }}
+                    className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm hover:border-[#06a3da]/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                        <img
+                          src={deliverable.imageUrl}
+                          alt={deliverable.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <span className="absolute top-3 left-3 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-extrabold text-[#091e3e] shadow-sm">
+                          {deliverable.tag}
+                        </span>
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {product.description}
-                      </p>
-                      <ul className="space-y-1.5 pt-2">
-                        {product.highlights.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 text-xs font-semibold text-slate-700"
-                          >
-                            <CheckCircle2 className="h-3.5 w-3.5 text-[#06a3da] shrink-0 mt-0.5" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
 
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-100">
-                    <Link
-                      href={`/contact?tab=quote&service=${encodeURIComponent(product.name)}`}
-                      className="inline-flex items-center gap-2 text-xs font-extrabold text-[#06a3da] hover:underline"
-                    >
-                      Request Product Demo &amp; Quote
-                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </div>
-                </motion.div>
-              ))}
+                      <div className="p-6 space-y-3">
+                        <h3 className="text-xl font-extrabold text-[#091e3e] group-hover:text-[#06a3da] transition-colors">
+                          {deliverable.title}
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed">
+                          {deliverable.desc}
+                        </p>
+                        <ul className="space-y-1.5 pt-1">
+                          {deliverable.bullets.map((b) => (
+                            <li
+                              key={b}
+                              className="flex items-start gap-2 text-xs font-semibold text-slate-700"
+                            >
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#06a3da] shrink-0 mt-0.5" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div className="px-6 pb-6 pt-3 border-t border-slate-100">
+                      <Link
+                        href="/contact?tab=quote&service=Product+Design"
+                        className="inline-flex items-center gap-2 text-xs font-extrabold text-[#06a3da] hover:underline"
+                      >
+                        Discuss UI/UX Design
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="rounded-3xl border border-[#06a3da]/25 bg-gradient-to-r from-[#091e3e] to-[#0c2d5c] p-6 sm:p-8 text-white flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="space-y-1.5 max-w-2xl">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#38bdf8]">
+                    Dedicated Software Products
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-extrabold">
+                    Looking for Our Ready Business Software Products?
+                  </h3>
+                  <p className="text-sm text-slate-300">
+                    Explore Textile Billing, Retail POS, Pharmacy, ERP, Inventory, HRMS, HMS, Temple, Franchise &amp; Academy software products on our dedicated Products page.
+                  </p>
+                </div>
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#06a3da] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#06a3da]/30 hover:bg-[#0487b6] transition shrink-0"
+                >
+                  Visit Products Page
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
           )}
 
