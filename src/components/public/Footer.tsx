@@ -169,7 +169,6 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
                 { label: "About Us", href: "/about" },
                 { label: "Products", href: "/products" },
                 { label: "Services", href: "/services" },
-                { label: "Portfolio", href: "/portfolio" },
                 { label: "Blogs", href: "/blogs" },
                 { label: "Careers", href: "/careers" },
                 { label: "Let's Talk", href: "/contact" },
