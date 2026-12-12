@@ -23,7 +23,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
       <div className="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-[#06a3da]/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 right-1/6 h-64 w-64 rounded-full bg-[#38bdf8]/8 blur-3xl" />
 
-      <div className="relative mx-auto w-full px-6 sm:px-10 lg:px-16 xl:px-24 pt-16 pb-10">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_1.35fr_0.85fr_0.85fr] gap-10 lg:gap-12">
           {/* 1. Brand Column */}
           <div className="space-y-5">
@@ -163,7 +163,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
               <div className="mt-2 h-0.5 w-8 rounded-full bg-[#06a3da]" />
             </div>
 
-            <ul className="space-y-2.5 text-sm">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {[
                 { label: "Home", href: "/" },
                 { label: "About Us", href: "/about" },
@@ -194,7 +194,7 @@ export default function PublicFooter({ settings }: { settings: FooterSettings })
               <div className="mt-2 h-0.5 w-8 rounded-full bg-[#06a3da]" />
             </div>
 
-            <ul className="space-y-2.5 text-sm">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
               {[
                 { label: "Web Development", href: "/services/web-developing" },
                 { label: "Digital Marketing & SEO", href: "/services/digital-marketing" },

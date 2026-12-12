@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import ProductsDropdown from "@/components/ProductsDropdown";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -63,6 +64,9 @@ export default function PublicNavbar() {
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
           {NAV_LINKS.map((item) => {
+            if (item.href === "/products") {
+              return <ProductsDropdown key={item.href} useLightText={useLightText} />;
+            }
             const active = isActive(item.href);
             return (
               <Link

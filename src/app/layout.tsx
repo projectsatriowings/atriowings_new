@@ -58,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} ${rubik.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${nunito.variable} ${rubik.variable}`}>
       <body className="min-h-screen bg-white text-slate-800 antialiased selection:bg-[#06a3da]/20 selection:text-[#091e3e]">
         {children}
       </body>

@@ -1,16 +1,29 @@
+import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import PublicNavbar from "@/components/public/Navbar";
 import PublicFooter from "@/components/public/Footer";
 import { ScrollProgressBar } from "@/components/motion/MotionPrimitives";
+
+const getSiteSettings = unstable_cache(
+  async () => {
+    try {
+      return await prisma.siteSettings.findUnique({
+        where: { id: "default" },
+      });
+    } catch {
+      return null;
+    }
+  },
+  ["site-settings-default"],
+  { revalidate: 300 }
+);
 
 export default async function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const settings = await prisma.siteSettings.findUnique({
-    where: { id: "default" },
-  });
+  const settings = await getSiteSettings();
 
   const footerSettings = settings ?? {
     companyName: "Atriowings Technologies",
