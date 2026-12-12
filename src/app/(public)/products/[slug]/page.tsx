@@ -114,10 +114,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
         <div className="pr-wrap">
           <SectionHead title="See It in Action" text="This is the real dashboard your team will use every day." center />
           <div className="pr-action">
-            <a href={p.image} target="_blank" rel="noopener noreferrer" className="pr-action-shot" aria-label="Open full-size screenshot">
+            <div className="pr-action-shot">
               <ScreenFrame product={p} variant="full" />
-              <span className="pr-open"><ExternalLink size={14} /> Open full size</span>
-            </a>
+            </div>
             <div className="pr-action-list">
               <h3>What you see on this dashboard</h3>
               <ul>
