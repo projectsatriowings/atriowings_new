@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   submitContactAction,
   submitQuoteAction,
@@ -14,16 +15,20 @@ function sanitizeIndianPhoneInput(raw: string): string {
 }
 
 export default function ContactFormsClient({
-  initialTab = "contact",
-  initialService = "",
+  initialTab,
+  initialService,
   services,
 }: {
   initialTab?: string;
   initialService?: string;
   services: string[];
 }) {
+  const searchParams = useSearchParams();
+  const resolvedTab = initialTab ?? searchParams.get("tab") ?? "contact";
+  const resolvedService = initialService ?? searchParams.get("service") ?? "";
+
   const [tab, setTab] = useState<"contact" | "quote">(
-    initialTab === "quote" ? "quote" : "contact"
+    resolvedTab === "quote" ? "quote" : "contact"
   );
 
   // Contact controlled fields
@@ -325,7 +330,7 @@ export default function ContactFormsClient({
               <select
                 id="q-service"
                 name="service"
-                defaultValue={initialService || services[0] || "Web Development"}
+                defaultValue={resolvedService || services[0] || "Web Development"}
                 required
                 className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-[#06a3da] focus:outline-none focus:ring-2 focus:ring-[#06a3da]/15"
               >
@@ -333,7 +338,7 @@ export default function ContactFormsClient({
                   new Set([
                     ...services,
                     "Product Development",
-                    ...(initialService ? [initialService] : []),
+                    ...(resolvedService ? [resolvedService] : []),
                   ])
                 ).map((s) => (
                   <option key={s} value={s}>{s}</option>

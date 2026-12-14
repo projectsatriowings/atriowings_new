@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import ContactFormsClient from "@/components/public/ContactFormsClient";
@@ -11,12 +12,7 @@ export const metadata: Metadata = {
     "Contact Atriowings Technologies in Chennai for web development, digital marketing, SEO, content writing, and product design.",
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tab?: string; service?: string }>;
-}) {
-  const sp = await searchParams;
+export default async function ContactPage() {
   const [settings, services] = await Promise.all([
     prisma.siteSettings.findUnique({ where: { id: "default" } }),
     prisma.service.findMany({
@@ -102,11 +98,11 @@ export default async function ContactPage({
           </div>
 
           <div className="lg:col-span-7">
-            <ContactFormsClient
-              initialTab={sp.tab}
-              initialService={sp.service}
-              services={services.map((s) => s.eyebrow)}
-            />
+            <Suspense fallback={<div className="h-96 rounded-3xl border border-slate-200 bg-white p-8 animate-pulse" />}>
+              <ContactFormsClient
+                services={services.map((s) => s.eyebrow)}
+              />
+            </Suspense>
           </div>
         </div>
       </section>

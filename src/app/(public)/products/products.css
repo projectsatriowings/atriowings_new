@@ -262,3 +262,88 @@
 @keyframes pr-shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes pr-float{50%{transform:translateY(-5px)}}
 @media (prefers-reduced-motion:reduce){.pr-js [data-reveal]{opacity:1;transform:none}.pr-js [data-reveal].in{animation:none}.pr-orb,.pr-bill-ico::after,.pr-uniq-card::after,.pr-uniq-ico{animation:none}}
+
+/* ---------- responsive breakpoints ---------- */
+@media (max-width: 1024px) {
+  .pr-hero-grid,
+  .pr-hero-grid-wide,
+  .pr-action {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .pr-grid,
+  .pr-start {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pr-ind,
+  .pr-why,
+  .pr-modules {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pr-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pr-dd-panel {
+    width: min(640px, 92vw);
+  }
+}
+
+@media (max-width: 640px) {
+  .pr-page {
+    padding-top: 76px;
+  }
+  .pr-wrap {
+    width: min(1200px, 100% - 32px);
+  }
+  .pr-hero {
+    padding: 36px 0 32px;
+  }
+  .pr-hero p {
+    font-size: 15.5px;
+  }
+  .pr-tagline {
+    font-size: 18px;
+  }
+  .pr-section {
+    padding: 32px 0;
+  }
+  .pr-grid,
+  .pr-start,
+  .pr-ind,
+  .pr-why,
+  .pr-modules {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pr-strip {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .pr-strip li {
+    font-size: 13px;
+    justify-content: flex-start;
+  }
+  .pr-card-body {
+    padding: 18px;
+  }
+  .pr-btn {
+    padding: 11px 20px;
+    font-size: 14px;
+    width: 100%;
+  }
+  .pr-hero-cta {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pr-dd-grid {
+    grid-template-columns: 1fr;
+  }
+  .pr-float {
+    display: none;
+  }
+  .pr-bill-grid,
+  .pr-uniq-grid {
+    grid-template-columns: 1fr;
+  }
+}
