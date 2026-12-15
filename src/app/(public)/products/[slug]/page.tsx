@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ChevronRight, Check, PlayCircle, ExternalLink } from "lucide-react";
 import "../products.css";
 import { getProduct, products } from "@/lib/products";
@@ -13,7 +13,7 @@ import { Cta, Faqs, SectionHead, WhySection } from "@/components/sections";
 type Params = { slug: string };
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return products.filter((p) => !p.externalUrl).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -27,6 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
+  if (p.externalUrl) redirect(p.externalUrl);
 
   // same category first, appuram matha products
   const others = [

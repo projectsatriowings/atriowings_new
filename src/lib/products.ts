@@ -33,12 +33,14 @@ export type Product = {
   steps: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
   unique?: { title: string; text: string; icon: IconName }[]; // product-specific highlights
+  externalUrl?: string;
 };
 
 export const products: Product[] = [
   {
     slug: "grocery-billing",
     name: "Grocery Billing Software",
+    externalUrl: "https://abs.atriowings.in/solutions/supermarket",
     short: "Fast POS billing, GST filing, stock and supplier management for supermarkets and grocery stores.",
     category: "billing",
     icon: "ShoppingCart",
@@ -85,6 +87,7 @@ export const products: Product[] = [
   {
     slug: "textile-billing",
     name: "Textile Billing Software",
+    externalUrl: "https://abs.atriowings.in/solutions/clothing",
     short: "Billing and stock for textile showrooms and wholesale cloth shops, with retail and wholesale counters.",
     category: "billing",
     icon: "Shirt",

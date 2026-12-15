@@ -5,13 +5,8 @@ import ScreenFrame from "./ScreenFrame";
 
 export default function ProductCard({ product: p, delay = 0 }: { product: Product; delay?: number }) {
   const cat = categories.find((c) => c.id === p.category)?.label;
-  return (
-    <Link
-      href={`/products/${p.slug}`}
-      className="pr-card pr-reveal"
-      data-cat={p.category}
-      style={{ animationDelay: `${delay}s`, ["--acc" as string]: p.accent }}
-    >
+  const content = (
+    <>
       <div className="pr-card-img">
         <ScreenFrame product={p} />
         <span className="pr-card-cat">{cat}</span>
@@ -26,6 +21,32 @@ export default function ProductCard({ product: p, delay = 0 }: { product: Produc
         <p>{p.short}</p>
         <span className="pr-card-link">Explore Product &rarr;</span>
       </div>
+    </>
+  );
+
+  if (p.externalUrl) {
+    return (
+      <a
+        href={p.externalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pr-card pr-reveal"
+        data-cat={p.category}
+        style={{ animationDelay: `${delay}s`, ["--acc" as string]: p.accent }}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={`/products/${p.slug}`}
+      className="pr-card pr-reveal"
+      data-cat={p.category}
+      style={{ animationDelay: `${delay}s`, ["--acc" as string]: p.accent }}
+    >
+      {content}
     </Link>
   );
 }
