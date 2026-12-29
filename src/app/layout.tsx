@@ -19,8 +19,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://atriowings.in";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Atriowings Technologies | Web Development & Digital Marketing",
-    template: "%s | Atriowings Technologies",
+    default: "Atriowings | Web Development & Digital Marketing",
+    template: "%s | Atriowings",
   },
   description:
     "Atriowings Technologies delivers expert web development, SEO, digital marketing, product design, and multimedia services to help your business grow.",
