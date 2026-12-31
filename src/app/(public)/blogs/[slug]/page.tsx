@@ -17,16 +17,27 @@ export async function generateMetadata({
   const post = await prisma.blogPost.findUnique({ where: { slug } });
   if (!post || post.status !== "PUBLISHED") return {};
 
+  const title = post.seoTitle || post.title;
+  const description = post.seoDescription || post.excerpt;
+  const ogImg = post.ogImage || post.coverImage || "/img/og-image.png";
+
   return {
-    title: post.seoTitle || post.title,
-    description: post.seoDescription || post.excerpt,
+    title,
+    description,
+    alternates: {
+      canonical: `/blogs/${slug}`,
+    },
     openGraph: {
-      title: post.seoTitle || post.title,
-      description: post.seoDescription || post.excerpt,
-      images:
-        post.ogImage || post.coverImage
-          ? [{ url: (post.ogImage || post.coverImage)! }]
-          : undefined,
+      title,
+      description,
+      url: `/blogs/${slug}`,
+      images: [{ url: ogImg }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImg],
     },
   };
 }

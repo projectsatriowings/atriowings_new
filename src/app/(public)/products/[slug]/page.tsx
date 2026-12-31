@@ -20,7 +20,25 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  return { title: `${p.name} | Atriowings Technologies`, description: p.description };
+  return {
+    title: p.name,
+    description: p.description,
+    alternates: {
+      canonical: `/products/${slug}`,
+    },
+    openGraph: {
+      title: p.name,
+      description: p.description,
+      url: `/products/${slug}`,
+      images: [{ url: p.image || "/img/og-image.png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: p.name,
+      description: p.description,
+      images: [p.image || "/img/og-image.png"],
+    },
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
